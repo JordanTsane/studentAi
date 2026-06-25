@@ -1,0 +1,4165 @@
+<link
+  href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"
+/>
+<style>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  :root {
+    --bg: #0b1929;
+    --s1: #0f2035;
+    --s2: #162b44;
+    --s3: #1d3757;
+    --gold: #f5a623;
+    --gold2: #fad07a;
+    --teal: #3ecfc5;
+    --w: #e8f2ff;
+    --mu: #5a7a96;
+    --r: 12px;
+    --r2: 8px;
+    --bdc: 255, 255, 255;
+  }
+  body.light {
+    --bg: #f4f6fa;
+    --s1: #ffffff;
+    --s2: #eef1f6;
+    --s3: #e2e7ef;
+    --gold: #e0930f;
+    --gold2: #f5a623;
+    --teal: #128f7f;
+    --w: #16202c;
+    --mu: #6b7a8c;
+    --bdc: 20, 35, 55;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+  }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--w);
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.55;
+    position: relative;
+  }
+  .scr {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateX(18px);
+    pointer-events: none;
+    transition:
+      opacity 0.24s ease,
+      transform 0.24s ease;
+    overflow: hidden;
+  }
+  .scr.on {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+  }
+  .scr.out {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 56px;
+    flex-shrink: 0;
+    border-bottom: 0.5px solid rgba(var(--bdc), 0.06);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .logo-sq {
+    width: 28px;
+    height: 28px;
+    background: var(--gold);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0b1929;
+  }
+  .logo-sq i {
+    font-size: 15px;
+  }
+  .logo-t {
+    font-family: "Sora", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .logo-t span {
+    color: var(--gold);
+  }
+  .nav-r {
+    display: flex;
+    gap: 9px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: "Inter", sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+  }
+  .btn-o {
+    background: none;
+    border: 1px solid rgba(var(--bdc), 0.18);
+    color: var(--w);
+  }
+  .btn-o:hover {
+    border-color: rgba(var(--bdc), 0.4);
+  }
+  .btn-g {
+    background: var(--gold);
+    color: #0b1929;
+    font-weight: 600;
+  }
+  .btn-g:hover {
+    background: var(--gold2);
+  }
+  .btn-lg {
+    padding: 11px 26px;
+    font-size: 14px;
+  }
+  .btn-sm {
+    padding: 6px 13px;
+    font-size: 12px;
+  }
+  .ghost {
+    background: none;
+    border: none;
+    color: var(--mu);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s;
+  }
+  .ghost:hover {
+    color: var(--w);
+  }
+  .ghost i {
+    font-size: 14px;
+  }
+
+  /* LANDING */
+  .hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    gap: 44px;
+    overflow: hidden;
+  }
+  .hl {
+    flex: 1;
+    max-width: 460px;
+  }
+  .eyb {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(62, 207, 197, 0.09);
+    border: 1px solid rgba(62, 207, 197, 0.2);
+    color: var(--teal);
+    padding: 5px 13px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .ep {
+    width: 5px;
+    height: 5px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: ep 2s infinite;
+  }
+  @keyframes ep {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+  h1 {
+    font-family: "Sora", sans-serif;
+    font-size: 38px;
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 13px;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hs {
+    color: var(--mu);
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 26px;
+  }
+  .hctas {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+  }
+  .proof {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .avs {
+    display: flex;
+  }
+  .av {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    background: var(--s3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: -5px;
+  }
+  .av:first-child {
+    margin-left: 0;
+  }
+  .av i {
+    font-size: 11px;
+    color: var(--mu);
+  }
+  .pt {
+    font-size: 12px;
+    color: var(--mu);
+  }
+  .pt b {
+    color: var(--w);
+    font-weight: 500;
+  }
+  .hr {
+    flex: 0 0 300px;
+  }
+  .cpv {
+    background: var(--s1);
+    border: 0.5px solid rgba(var(--bdc), 0.1);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+  .cph {
+    padding: 11px 15px;
+    border-bottom: 0.5px solid rgba(var(--bdc), 0.06);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .cpav {
+    width: 28px;
+    height: 28px;
+    background: rgba(62, 207, 197, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cpav i {
+    font-size: 14px;
+    color: var(--teal);
+  }
+  .cpn {
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .cps {
+    font-size: 10px;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cpd {
+    width: 4px;
+    height: 4px;
+    background: var(--teal);
+    border-radius: 50%;
+  }
+  .cpm {
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 170px;
+  }
+  .pm {
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.6;
+    max-width: 92%;
+  }
+  .pm.u {
+    background: rgba(245, 166, 35, 0.1);
+    border: 0.5px solid rgba(245, 166, 35, 0.16);
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+  }
+  .pm.a {
+    background: rgba(62, 207, 197, 0.07);
+    border: 0.5px solid rgba(62, 207, 197, 0.13);
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+    min-height: 34px;
+  }
+  .pm.dots {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 11px;
+    display: none;
+  }
+  .dd {
+    width: 5px;
+    height: 5px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: dd 0.8s infinite;
+  }
+  .dd:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .dd:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  @keyframes dd {
+    0%,
+    80%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-5px);
+    }
+  }
+  .fts {
+    display: flex;
+    border-top: 0.5px solid rgba(var(--bdc), 0.06);
+    flex-shrink: 0;
+  }
+  .ft {
+    flex: 1;
+    padding: 14px 18px;
+    border-right: 0.5px solid rgba(var(--bdc), 0.06);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .ft:last-child {
+    border-right: none;
+  }
+  .ft i {
+    font-size: 20px;
+    color: var(--gold);
+  }
+  .ftl .ftt {
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .ftl .ftd {
+    font-size: 11px;
+    color: var(--mu);
+  }
+
+  /* AUTH */
+  #s2 {
+    flex-direction: row;
+  }
+  .ab {
+    width: 300px;
+    flex-shrink: 0;
+    background: var(--s1);
+    border-right: 0.5px solid rgba(var(--bdc), 0.07);
+    display: flex;
+    flex-direction: column;
+    padding: 36px 32px;
+  }
+  .ab-top {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .abq {
+    font-family: "Sora", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 16px;
+  }
+  .abq em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .abs {
+    font-size: 12px;
+    color: var(--mu);
+    line-height: 1.75;
+  }
+  .abst {
+    display: flex;
+    gap: 20px;
+    margin-top: 28px;
+  }
+  .ast {
+    text-align: center;
+  }
+  .astn {
+    font-family: "Sora", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .astl {
+    font-size: 10px;
+    color: var(--mu);
+    margin-top: 2px;
+  }
+  .afw {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+  }
+  .ac {
+    width: 100%;
+    max-width: 300px;
+  }
+  .atabs {
+    display: flex;
+    background: var(--s2);
+    border-radius: var(--r2);
+    padding: 3px;
+    margin-bottom: 24px;
+  }
+  .atab {
+    flex: 1;
+    padding: 7px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    border: none;
+    background: none;
+    color: var(--mu);
+    font-family: "Inter", sans-serif;
+  }
+  .atab.on {
+    background: var(--s3);
+    color: var(--w);
+  }
+  .fg {
+    margin-bottom: 14px;
+  }
+  .fl {
+    font-size: 11px;
+    color: var(--mu);
+    margin-bottom: 5px;
+    display: block;
+  }
+  .fi {
+    width: 100%;
+    padding: 9px 13px;
+    background: var(--s2);
+    border: 0.5px solid rgba(var(--bdc), 0.1);
+    border-radius: var(--r2);
+    color: var(--w);
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .fi:focus {
+    border-color: rgba(62, 207, 197, 0.4);
+  }
+  .fi::placeholder {
+    color: var(--mu);
+  }
+  .fsub {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .ffoot {
+    text-align: center;
+    font-size: 11px;
+    color: var(--mu);
+    margin-top: 12px;
+  }
+  .lbtn {
+    background: none;
+    border: none;
+    color: var(--teal);
+    font-size: 11px;
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+  }
+  #xf {
+    display: none;
+  }
+
+  /* ONBOARDING */
+  #s3 {
+    align-items: center;
+    justify-content: center;
+  }
+  .obc {
+    width: 100%;
+    max-width: 460px;
+    padding: 0 20px;
+  }
+  .obp {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+  .opd {
+    width: 26px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--s3);
+    transition: background 0.3s;
+  }
+  .opd.done {
+    background: var(--gold);
+  }
+  .opd.cur {
+    background: var(--teal);
+  }
+  .obs {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .obs.on {
+    display: flex;
+    animation: fu 0.28s ease;
+  }
+  @keyframes fu {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .obi {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .obi i {
+    font-size: 32px;
+  }
+  .obt {
+    font-family: "Sora", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+  .obsu {
+    font-size: 13px;
+    color: var(--mu);
+    margin-bottom: 24px;
+    line-height: 1.65;
+  }
+  .oi {
+    width: 100%;
+    padding: 11px 16px;
+    background: var(--s1);
+    border: 0.5px solid rgba(var(--bdc), 0.1);
+    border-radius: var(--r);
+    color: var(--w);
+    font-size: 14px;
+    font-family: "Sora", sans-serif;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.15s;
+    margin-bottom: 18px;
+  }
+  .oi:focus {
+    border-color: rgba(245, 166, 35, 0.45);
+  }
+  .oi::placeholder {
+    color: var(--mu);
+  }
+  .lg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  .lc {
+    padding: 14px 11px;
+    background: var(--s1);
+    border: 1px solid rgba(var(--bdc), 0.07);
+    border-radius: var(--r);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .lc:hover {
+    border-color: rgba(245, 166, 35, 0.28);
+    background: var(--s2);
+  }
+  .lc.sel {
+    border-color: var(--gold);
+    background: rgba(245, 166, 35, 0.07);
+  }
+  .lc i {
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 7px;
+    display: block;
+  }
+  .lct {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .lcs {
+    font-size: 10px;
+    color: var(--mu);
+  }
+  .scs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .sc {
+    padding: 7px 14px;
+    background: var(--s1);
+    border: 1px solid rgba(var(--bdc), 0.09);
+    border-radius: 50px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--mu);
+  }
+  .sc:hover {
+    border-color: rgba(62, 207, 197, 0.3);
+    color: var(--teal);
+  }
+  .sc.sel {
+    border-color: var(--teal);
+    background: rgba(62, 207, 197, 0.07);
+    color: var(--teal);
+  }
+  .sc i {
+    font-size: 13px;
+  }
+  .obn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* CHAT */
+  #s4 {
+    flex-direction: row;
+  }
+  .sb {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--s1);
+    border-right: 0.5px solid rgba(var(--bdc), 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  .sbl {
+    padding: 14px 14px 12px;
+    border-bottom: 0.5px solid rgba(var(--bdc), 0.06);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ss {
+    padding: 12px 12px 5px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--mu);
+    text-transform: uppercase;
+  }
+  .sbb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--w);
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    margin: 1px 4px;
+    width: calc(100% - 8px);
+    text-align: left;
+    transition: background 0.15s;
+  }
+  .sbb:hover {
+    background: rgba(var(--bdc), 0.05);
+  }
+  .sbb.on {
+    background: rgba(245, 166, 35, 0.1);
+    color: var(--gold);
+  }
+  .sbb i {
+    font-size: 15px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+  .sbb.on i {
+    opacity: 1;
+    color: var(--gold);
+  }
+  .snw {
+    margin: 8px;
+    padding: 8px;
+    background: rgba(62, 207, 197, 0.06);
+    border: 1px dashed rgba(62, 207, 197, 0.22);
+    border-radius: 7px;
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s;
+  }
+  .snw:hover {
+    background: rgba(62, 207, 197, 0.11);
+  }
+  .snw i {
+    font-size: 14px;
+  }
+  .spr {
+    margin: 8px;
+    padding: 9px;
+    background: var(--s2);
+    border-radius: 7px;
+  }
+  .sprl {
+    font-size: 10px;
+    color: var(--mu);
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sprb {
+    height: 3px;
+    background: var(--s3);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .sprf {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 2px;
+    width: 43%;
+  }
+  .sbf {
+    margin-top: auto;
+    padding: 11px 12px;
+    border-top: 0.5px solid rgba(var(--bdc), 0.06);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sbav {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--s3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sbav i {
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .sbav span {
+    font-family: "Sora", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .sbn {
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .sblv {
+    font-size: 10px;
+    color: var(--mu);
+  }
+  .cm {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .ct {
+    padding: 11px 22px;
+    border-bottom: 0.5px solid rgba(var(--bdc), 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .cti {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ctio {
+    width: 34px;
+    height: 34px;
+    background: rgba(62, 207, 197, 0.09);
+    border: 0.5px solid rgba(62, 207, 197, 0.18);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ctio i {
+    font-size: 17px;
+    color: var(--teal);
+  }
+  .ctt {
+    font-size: 13px;
+    font-weight: 500;
+    font-family: "Sora", sans-serif;
+  }
+  .cts {
+    font-size: 10px;
+    color: var(--mu);
+  }
+  .ta {
+    display: flex;
+    gap: 6px;
+  }
+  .ib {
+    width: 30px;
+    height: 30px;
+    background: rgba(var(--bdc), 0.04);
+    border: 0.5px solid rgba(var(--bdc), 0.07);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .ib:hover {
+    background: rgba(var(--bdc), 0.09);
+  }
+  .ib i {
+    font-size: 15px;
+    color: var(--mu);
+  }
+  .msgs {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .msgs::-webkit-scrollbar {
+    width: 3px;
+  }
+  .msgs::-webkit-scrollbar-thumb {
+    background: rgba(var(--bdc), 0.07);
+    border-radius: 2px;
+  }
+  .wlc {
+    text-align: center;
+    padding: 20px 0 10px;
+    flex-shrink: 0;
+  }
+  .wlc i {
+    font-size: 28px;
+    color: var(--gold);
+  }
+  .wt {
+    font-family: "Sora", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 9px 0 5px;
+  }
+  .ws {
+    font-size: 12px;
+    color: var(--mu);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .sgs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .sg {
+    padding: 6px 13px;
+    background: rgba(var(--bdc), 0.04);
+    border: 0.5px solid rgba(var(--bdc), 0.09);
+    border-radius: 50px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--mu);
+  }
+  .sg:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: rgba(62, 207, 197, 0.05);
+  }
+  .mr {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    animation: mf 0.25s ease;
+  }
+  @keyframes mf {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .mr.ur {
+    flex-direction: row-reverse;
+  }
+  .mav {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mav.ai {
+    background: rgba(62, 207, 197, 0.15);
+  }
+  .mav.u {
+    background: rgba(var(--bdc), 0.09);
+  }
+  .mav i {
+    font-size: 14px;
+    color: var(--teal);
+  }
+  .mav.u i {
+    color: var(--mu);
+  }
+  .bbl {
+    max-width: 76%;
+    padding: 10px 14px;
+    border-radius: 13px;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .bbl.ai {
+    background: var(--s2);
+    border: 0.5px solid rgba(var(--bdc), 0.06);
+    border-top-left-radius: 3px;
+  }
+  .bbl.u {
+    background: rgba(245, 166, 35, 0.1);
+    border: 0.5px solid rgba(245, 166, 35, 0.15);
+    border-top-right-radius: 3px;
+  }
+  .me {
+    font-style: italic;
+    color: var(--teal);
+    background: rgba(62, 207, 197, 0.09);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: "Georgia", serif;
+    font-size: 11px;
+  }
+  .sb2 {
+    background: rgba(62, 207, 197, 0.05);
+    border: 0.5px solid rgba(62, 207, 197, 0.13);
+    border-radius: 7px;
+    padding: 9px 11px;
+    margin-top: 8px;
+    font-size: 11px;
+  }
+  .sl {
+    color: var(--teal);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .eb {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(245, 166, 35, 0.09);
+    border: 0.5px solid rgba(245, 166, 35, 0.18);
+    color: var(--gold);
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 10px;
+    margin-top: 8px;
+  }
+  .eb i {
+    font-size: 12px;
+  }
+  .rxb {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    padding: 5px 11px;
+    background: rgba(var(--bdc), 0.03);
+    border: 0.5px solid rgba(var(--bdc), 0.09);
+    border-radius: 50px;
+    font-size: 10px;
+    color: var(--mu);
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+    transition: all 0.15s;
+    width: fit-content;
+  }
+  .rxb:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: rgba(62, 207, 197, 0.05);
+  }
+  .rxb i {
+    font-size: 12px;
+  }
+  .ib-bar {
+    padding: 12px 22px 16px;
+    flex-shrink: 0;
+    border-top: 0.5px solid rgba(var(--bdc), 0.06);
+  }
+  .iw {
+    background: var(--s2);
+    border: 1px solid rgba(var(--bdc), 0.09);
+    border-radius: 11px;
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    padding: 9px 13px;
+    transition: border-color 0.2s;
+  }
+  .iw:focus-within {
+    border-color: rgba(62, 207, 197, 0.32);
+  }
+  #mi {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--w);
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    resize: none;
+    line-height: 1.55;
+    max-height: 90px;
+    min-height: 20px;
+  }
+  #mi::placeholder {
+    color: var(--mu);
+  }
+  .sb3 {
+    width: 32px;
+    height: 32px;
+    background: var(--gold);
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .sb3:hover {
+    background: var(--gold2);
+  }
+  .sb3 i {
+    font-size: 16px;
+    color: #0b1929;
+  }
+  .ih {
+    font-size: 10px;
+    color: var(--mu);
+    margin-top: 6px;
+    text-align: center;
+  }
+  .logo-sq {
+    width: 32px;
+    height: 28px;
+    background: var(--gold);
+    /* Forme de bulle de dialogue asymétrique inspirée du style de l'image */
+    border-radius: 6px 6px 6px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0b1929;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  /* Petit triangle pour accentuer l'effet "bulle de chat académique" */
+  .logo-sq::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 5px 5px 0 0;
+    border-color: var(--gold) transparent transparent transparent;
+  }
+
+  .logo-sq:hover {
+    transform: scale(1.05);
+  }
+
+  .logo-sq i {
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  /* HISTORY PANEL */
+  .ov {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 12, 22, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .ov.on {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .hist-pn {
+    position: absolute;
+    top: 0;
+    right: -360px;
+    width: 340px;
+    height: 100%;
+    background: var(--s1);
+    border-left: 0.5px solid rgba(var(--bdc), 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: right 0.26s ease;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.25);
+  }
+  .ov.on .hist-pn {
+    right: 0;
+  }
+  .hist-hd {
+    padding: 16px 18px;
+    border-bottom: 0.5px solid rgba(var(--bdc), 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .hist-ht {
+    font-family: "Sora", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hist-ht i {
+    color: var(--gold);
+    font-size: 17px;
+  }
+  .hist-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(var(--bdc), 0.04);
+    border: 0.5px solid rgba(var(--bdc), 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .hist-close:hover {
+    background: rgba(var(--bdc), 0.09);
+  }
+  .hist-close i {
+    font-size: 14px;
+    color: var(--mu);
+  }
+  .hist-search {
+    margin: 12px 14px;
+    flex-shrink: 0;
+  }
+  .hist-search .fi {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .hist-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 10px 14px;
+  }
+  .hist-body::-webkit-scrollbar {
+    width: 3px;
+  }
+  .hist-body::-webkit-scrollbar-thumb {
+    background: rgba(var(--bdc), 0.07);
+    border-radius: 2px;
+  }
+  .hist-grp-t {
+    padding: 10px 8px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--mu);
+    text-transform: uppercase;
+  }
+  .hist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 2px;
+  }
+  .hist-item:hover {
+    background: rgba(var(--bdc), 0.045);
+  }
+  .hist-item.active {
+    background: rgba(245, 166, 35, 0.09);
+  }
+  .hist-ic {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: rgba(62, 207, 197, 0.1);
+    border: 0.5px solid rgba(62, 207, 197, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .hist-ic i {
+    font-size: 14px;
+    color: var(--teal);
+  }
+  .hist-tx {
+    flex: 1;
+    min-width: 0;
+  }
+  .hist-tt {
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hist-pv {
+    font-size: 10.5px;
+    color: var(--mu);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hist-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .hist-sub {
+    font-size: 9px;
+    color: var(--teal);
+  }
+  .hist-dot2 {
+    width: 2px;
+    height: 2px;
+    background: var(--mu);
+    border-radius: 50%;
+  }
+  .hist-time {
+    font-size: 9px;
+    color: var(--mu);
+  }
+  .hist-del {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: all 0.15s;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .hist-item:hover .hist-del {
+    opacity: 1;
+  }
+  .hist-del:hover {
+    background: rgba(255, 90, 90, 0.12);
+  }
+  .hist-del i {
+    font-size: 13px;
+    color: var(--mu);
+  }
+  .hist-del:hover i {
+    color: #ff6b6b;
+  }
+  .hist-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--mu);
+    font-size: 12px;
+  }
+  .hist-empty i {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0.5;
+  }
+
+  /* SETTINGS PANEL */
+  .set-pn {
+    position: absolute;
+    top: 0;
+    right: -380px;
+    width: 360px;
+    height: 100%;
+    background: var(--s1);
+    border-left: 0.5px solid rgba(var(--bdc), 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: right 0.26s ease;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.25);
+  }
+  .ov.on .set-pn {
+    right: 0;
+  }
+  .set-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 18px 20px;
+  }
+  .set-body::-webkit-scrollbar {
+    width: 3px;
+  }
+  .set-body::-webkit-scrollbar-thumb {
+    background: rgba(var(--bdc), 0.07);
+    border-radius: 2px;
+  }
+  .set-prof {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 0.5px solid rgba(var(--bdc), 0.07);
+    margin-bottom: 6px;
+  }
+  .set-av {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--s3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .set-av i {
+    font-size: 22px;
+    color: var(--mu);
+  }
+  .set-av span {
+    font-family: "Sora", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .set-pn-name {
+    font-family: "Sora", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .set-pn-lv {
+    font-size: 11px;
+    color: var(--mu);
+    margin-top: 2px;
+  }
+  .set-sec {
+    padding: 16px 0 8px;
+  }
+  .set-sec-t {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--mu);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .set-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 0.5px solid rgba(var(--bdc), 0.05);
+  }
+  .set-row:last-child {
+    border-bottom: none;
+  }
+  .set-row-l {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .set-row-l i {
+    font-size: 16px;
+    color: var(--mu);
+    width: 18px;
+    text-align: center;
+  }
+  .set-row-tt {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .set-row-sub {
+    font-size: 10.5px;
+    color: var(--mu);
+    margin-top: 1px;
+  }
+  .sw {
+    width: 38px;
+    height: 22px;
+    border-radius: 50px;
+    background: var(--s3);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .sw::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--w);
+    transition: left 0.2s;
+  }
+  .sw.on {
+    background: var(--teal);
+  }
+  .sw.on::after {
+    left: 18px;
+  }
+  .seg {
+    display: flex;
+    background: var(--s2);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .seg-b {
+    flex: 1;
+    padding: 6px;
+    border-radius: 6px;
+    border: none;
+    background: none;
+    color: var(--mu);
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .seg-b.on {
+    background: var(--s3);
+    color: var(--w);
+  }
+  .set-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .set-chip {
+    padding: 6px 12px;
+    background: var(--s2);
+    border: 1px solid rgba(var(--bdc), 0.08);
+    border-radius: 50px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--mu);
+  }
+  .set-chip.sel {
+    border-color: var(--teal);
+    background: rgba(62, 207, 197, 0.08);
+    color: var(--teal);
+  }
+  .set-chip i {
+    font-size: 12px;
+  }
+  .set-danger {
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+    background: rgba(255, 90, 90, 0.08);
+    border: 0.5px solid rgba(255, 90, 90, 0.22);
+    color: #ff7a7a;
+    border-radius: var(--r2);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background 0.15s;
+  }
+  .set-danger:hover {
+    background: rgba(255, 90, 90, 0.14);
+  }
+  .set-logout {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    background: none;
+    border: 0.5px solid rgba(var(--bdc), 0.12);
+    color: var(--w);
+    border-radius: var(--r2);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: border-color 0.15s;
+  }
+  .set-logout:hover {
+    border-color: rgba(var(--bdc), 0.3);
+  }
+
+  /* FILE UPLOAD */
+  .ib-attach {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(var(--bdc), 0.04);
+    border: 0.5px solid rgba(var(--bdc), 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .ib-attach:hover {
+    background: rgba(var(--bdc), 0.09);
+  }
+  .ib-attach i {
+    font-size: 16px;
+    color: var(--mu);
+  }
+  .att-prev {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 0 10px;
+  }
+  .att-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--s2);
+    border: 0.5px solid rgba(var(--bdc), 0.09);
+    border-radius: 10px;
+    padding: 6px 8px 6px 6px;
+    max-width: 220px;
+  }
+  .att-chip-th {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--s3);
+  }
+  .att-chip-ic {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: rgba(245, 166, 35, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .att-chip-ic i {
+    font-size: 15px;
+    color: var(--gold);
+  }
+  .att-chip-name {
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+  }
+  .att-chip-size {
+    font-size: 9.5px;
+    color: var(--mu);
+  }
+  .att-chip-x {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(var(--bdc), 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: 2px;
+  }
+  .att-chip-x:hover {
+    background: rgba(255, 90, 90, 0.18);
+  }
+  .att-chip-x i {
+    font-size: 11px;
+    color: var(--mu);
+  }
+  .att-chip-x:hover i {
+    color: #ff7a7a;
+  }
+  .msg-att {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .msg-att-img {
+    width: 130px;
+    height: 90px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 0.5px solid rgba(var(--bdc), 0.12);
+  }
+  .msg-att-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(var(--bdc), 0.07);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .msg-att-file i {
+    font-size: 16px;
+  }
+  .msg-att-file span {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* QUIZ */
+  .qz-pn {
+    width: 480px;
+    max-width: 92%;
+    max-height: 86%;
+    background: var(--s1);
+    border: 0.5px solid rgba(var(--bdc), 0.1);
+    border-radius: var(--r);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+  }
+  .ov.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qz-hd {
+    padding: 16px 20px;
+    border-bottom: 0.5px solid rgba(var(--bdc), 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .qz-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .qz-body::-webkit-scrollbar {
+    width: 3px;
+  }
+  .qz-body::-webkit-scrollbar-thumb {
+    background: rgba(var(--bdc), 0.07);
+    border-radius: 2px;
+  }
+  .qz-intro {
+    text-align: center;
+    padding: 14px 6px 6px;
+  }
+  .qz-intro i {
+    font-size: 36px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .qz-intro h3 {
+    font-family: "Sora", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .qz-intro p {
+    font-size: 12.5px;
+    color: var(--mu);
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+  .qz-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .qz-meta-chip {
+    padding: 6px 12px;
+    background: var(--s2);
+    border-radius: 50px;
+    font-size: 11px;
+    color: var(--mu);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .qz-meta-chip i {
+    font-size: 13px;
+    color: var(--teal);
+  }
+  .qz-subj-pick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 18px 0;
+  }
+  .qz-subj-bt {
+    padding: 12px 10px;
+    background: var(--s2);
+    border: 0.5px solid rgba(var(--bdc), 0.08);
+    border-radius: var(--r2);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    color: var(--w);
+    font-family: "Inter", sans-serif;
+  }
+  .qz-subj-bt:hover {
+    border-color: rgba(var(--bdc), 0.2);
+  }
+  .qz-subj-bt.sel {
+    border-color: var(--teal);
+    background: rgba(62, 207, 197, 0.08);
+  }
+  .qz-subj-bt i {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 6px;
+    color: var(--teal);
+  }
+  .qz-subj-bt span {
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .qz-prog {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .qz-prog-bar {
+    flex: 1;
+    height: 5px;
+    background: var(--s2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .qz-prog-f {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+  .qz-prog-t {
+    font-size: 11px;
+    color: var(--mu);
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+  .qz-q {
+    font-family: "Sora", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .qz-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--s2);
+    border: 0.5px solid rgba(var(--bdc), 0.08);
+    border-radius: var(--r2);
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.15s;
+  }
+  .qz-opt:hover {
+    border-color: rgba(var(--bdc), 0.22);
+  }
+  .qz-opt.correct {
+    border-color: var(--teal);
+    background: rgba(62, 207, 197, 0.1);
+  }
+  .qz-opt.wrong {
+    border-color: #ff6b6b;
+    background: rgba(255, 90, 90, 0.1);
+  }
+  .qz-opt.disabled {
+    pointer-events: none;
+  }
+  .qz-opt-l {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--s3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: var(--mu);
+  }
+  .qz-opt.correct .qz-opt-l {
+    background: var(--teal);
+    color: var(--s1);
+  }
+  .qz-opt.wrong .qz-opt-l {
+    background: #ff6b6b;
+    color: var(--s1);
+  }
+  .qz-opt-tx {
+    font-size: 12.5px;
+    flex: 1;
+  }
+  .qz-opt-ic {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .qz-fb {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: var(--r2);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    gap: 9px;
+  }
+  .qz-fb.ok {
+    background: rgba(62, 207, 197, 0.08);
+    border: 0.5px solid rgba(62, 207, 197, 0.22);
+    color: var(--w);
+  }
+  .qz-fb.ko {
+    background: rgba(255, 90, 90, 0.08);
+    border: 0.5px solid rgba(255, 90, 90, 0.22);
+    color: var(--w);
+  }
+  .qz-fb i {
+    flex-shrink: 0;
+    font-size: 15px;
+    margin-top: 1px;
+  }
+  .qz-fb.ok i {
+    color: var(--teal);
+  }
+  .qz-fb.ko i {
+    color: #ff7a7a;
+  }
+  .qz-ft {
+    padding: 14px 20px;
+    border-top: 0.5px solid rgba(var(--bdc), 0.07);
+    flex-shrink: 0;
+  }
+  .qz-res {
+    text-align: center;
+    padding: 10px 6px;
+  }
+  .qz-res-ring {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+      var(--teal) calc(var(--pct) * 1%),
+      var(--s2) 0
+    );
+    position: relative;
+  }
+  .qz-res-ring::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 50%;
+    background: var(--s1);
+  }
+  .qz-res-pct {
+    position: relative;
+    font-family: "Sora", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .qz-res h3 {
+    font-family: "Sora", sans-serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .qz-res p {
+    font-size: 12.5px;
+    color: var(--mu);
+    margin-bottom: 4px;
+  }
+
+  /* DASHBOARD */
+  .dash-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 36px 40px;
+  }
+  .dash-wrap::-webkit-scrollbar {
+    width: 5px;
+  }
+  .dash-wrap::-webkit-scrollbar-thumb {
+    background: rgba(var(--bdc), 0.08);
+    border-radius: 3px;
+  }
+  .dash-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .dash-hd h1 {
+    font-family: "Sora", sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+  }
+  .dash-hd p {
+    font-size: 12.5px;
+    color: var(--mu);
+    margin-top: 3px;
+  }
+  .dash-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .dash-stat {
+    background: var(--s1);
+    border: 0.5px solid rgba(var(--bdc), 0.08);
+    border-radius: var(--r);
+    padding: 16px 18px;
+  }
+  .dash-stat-ic {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(245, 166, 35, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .dash-stat-ic i {
+    font-size: 16px;
+    color: var(--gold);
+  }
+  .dash-stat-v {
+    font-family: "Sora", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .dash-stat-l {
+    font-size: 11px;
+    color: var(--mu);
+    margin-top: 2px;
+  }
+  .dash-sec-t {
+    font-family: "Sora", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 28px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dash-sec-t i {
+    color: var(--teal);
+    font-size: 17px;
+  }
+  .dash-subj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .dash-subj-card {
+    background: var(--s1);
+    border: 0.5px solid rgba(var(--bdc), 0.08);
+    border-radius: var(--r);
+    padding: 16px 18px;
+  }
+  .dash-subj-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .dash-subj-ic {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(62, 207, 197, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dash-subj-ic i {
+    font-size: 15px;
+    color: var(--teal);
+  }
+  .dash-subj-name {
+    font-size: 13px;
+    font-weight: 500;
+    flex: 1;
+  }
+  .dash-subj-pct {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .dash-subj-bar {
+    height: 6px;
+    background: var(--s2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .dash-subj-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 4px;
+  }
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .cert-card {
+    background: var(--s1);
+    border: 0.5px solid rgba(var(--bdc), 0.08);
+    border-radius: var(--r);
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .cert-card:hover {
+    border-color: rgba(var(--bdc), 0.2);
+    transform: translateY(-2px);
+  }
+  .cert-card.locked {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .cert-card.locked:hover {
+    transform: none;
+    border-color: rgba(var(--bdc), 0.08);
+  }
+  .cert-ic {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+  }
+  .cert-card.locked .cert-ic {
+    background: var(--s2);
+  }
+  .cert-ic i {
+    font-size: 21px;
+    color: var(--s1);
+  }
+  .cert-card.locked .cert-ic i {
+    color: var(--mu);
+  }
+  .cert-name {
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .cert-sub {
+    font-size: 9.5px;
+    color: var(--mu);
+    margin-top: 3px;
+  }
+
+  /* CERTIFICATE MODAL */
+  .cert-doc-wrap {
+    width: 600px;
+    max-width: 92%;
+  }
+  .cert-doc {
+    background: #fdf8ee;
+    border-radius: 6px;
+    padding: 38px;
+    color: #2a2218;
+    position: relative;
+    border: 10px solid #fff;
+    box-shadow: 0 0 0 1.5px var(--gold), 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+  .cert-doc-inner {
+    border: 1.5px solid var(--gold);
+    padding: 30px 24px;
+    text-align: center;
+  }
+  .cert-doc-brand {
+    font-family: "Sora", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #b5841f;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .cert-doc-ic {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .cert-doc-ic i {
+    font-size: 26px;
+    color: #fff;
+  }
+  .cert-doc-t {
+    font-family: "Sora", sans-serif;
+    font-size: 11px;
+    color: #8a7a5e;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .cert-doc-name {
+    font-family: "Sora", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2a2218;
+    margin-bottom: 14px;
+  }
+  .cert-doc-desc {
+    font-size: 12.5px;
+    color: #5a4f3c;
+    line-height: 1.7;
+    max-width: 380px;
+    margin: 0 auto 20px;
+  }
+  .cert-doc-recip {
+    font-family: "Sora", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #2a2218;
+    margin-bottom: 4px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(181, 132, 31, 0.3);
+    display: inline-block;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+  .cert-doc-date {
+    font-size: 10.5px;
+    color: #8a7a5e;
+    margin-top: 14px;
+  }
+  .cert-doc-ft {
+    padding: 14px 20px;
+    display: flex;
+    gap: 8px;
+  }
+
+  /* UNLOCK POPUP */
+  .unlk-ov {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 12, 22, 0.7);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .unlk-ov.on {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .unlk-card {
+    background: var(--s1);
+    border: 0.5px solid rgba(245, 166, 35, 0.3);
+    border-radius: var(--r);
+    padding: 32px 30px;
+    text-align: center;
+    width: 300px;
+    transform: scale(0.85) translateY(10px);
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .unlk-ov.on .unlk-card {
+    transform: scale(1) translateY(0);
+  }
+  .unlk-burst {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    animation: unlkPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+  }
+  @keyframes unlkPop {
+    0% {
+      transform: scale(0);
+    }
+    60% {
+      transform: scale(1.15);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  .unlk-burst i {
+    font-size: 34px;
+    color: #fff;
+  }
+  .unlk-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .unlk-name {
+    font-family: "Sora", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .unlk-desc {
+    font-size: 12px;
+    color: var(--mu);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .confetti {
+    position: absolute;
+    width: 6px;
+    height: 10px;
+    top: -10px;
+    opacity: 0.9;
+    animation: confettiFall 1.4s ease-in forwards;
+  }
+  @keyframes confettiFall {
+    to {
+      transform: translateY(220px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* VOICE READOUT */
+  .msg-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .vox-bt {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    background: rgba(var(--bdc), 0.03);
+    border: 0.5px solid rgba(var(--bdc), 0.09);
+    border-radius: 50px;
+    font-size: 10px;
+    color: var(--mu);
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+    transition: all 0.15s;
+    width: fit-content;
+  }
+  .vox-bt:hover {
+    border-color: rgba(var(--bdc), 0.2);
+    color: var(--w);
+  }
+  .vox-bt.playing {
+    color: var(--teal);
+    border-color: rgba(62, 207, 197, 0.3);
+    background: rgba(62, 207, 197, 0.07);
+  }
+  .vox-bt i {
+    font-size: 12px;
+  }
+  .vox-eq {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 11px;
+  }
+  .vox-eq span {
+    width: 2px;
+    background: var(--teal);
+    border-radius: 1px;
+    animation: voxBar 0.8s ease-in-out infinite;
+  }
+  .vox-eq span:nth-child(1) {
+    height: 5px;
+    animation-delay: 0s;
+  }
+  .vox-eq span:nth-child(2) {
+    height: 11px;
+    animation-delay: 0.15s;
+  }
+  .vox-eq span:nth-child(3) {
+    height: 7px;
+    animation-delay: 0.3s;
+  }
+  @keyframes voxBar {
+    0%,
+    100% {
+      transform: scaleY(0.4);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+</style>
+
+<!-- S1 LANDING -->
+<div id="s1" class="scr on">
+  <nav>
+    <div class="logo"><br><br>
+  <div class="logo-sq">
+    <i class="ti ti-brain"></i>
+  </div>
+  <span class="logo-t">Student<span>AI</span></span>
+</div>
+    <div class="nav-r">
+      <button class="btn btn-o" onclick="go('s1', 's2')">Se connecter</button>
+      <button class="btn btn-g" onclick="go('s1', 's2')">
+        Commencer gratuitement
+      </button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hl">
+      <div class="eyb">
+        <span class="ep"></span>Propulsé par Claude AI · 24h/24
+      </div>
+      <h1>
+        Ton tuteur<br />académique<br /><em>intelligent</em><br />t'attend.
+      </h1>
+      <p class="hs">
+        Plus besoin de chercher seul pendant des heures. StudentAI comprend tes
+        cours et t'explique étape par étape.
+      </p>
+      <div class="hctas">
+        <button class="btn btn-g btn-lg" onclick="go('s1', 's2')">
+          Commencer <i class="ti ti-arrow-right"></i>
+        </button>
+        <button class="btn btn-o btn-lg">Voir comment ça marche</button>
+      </div>
+      <div class="proof">
+        <div class="avs">
+          <div class="av"><i class="ti ti-user"></i></div>
+          <div class="av"><i class="ti ti-user"></i></div>
+          <div class="av"><i class="ti ti-user"></i></div>
+          <div class="av"><i class="ti ti-user"></i></div>
+        </div>
+        <div class="pt">
+          <b>+2 400 étudiants</b> ont trouvé leur allié académique
+        </div>
+      </div>
+    </div>
+    <div class="hr">
+      <div class="cpv">
+        <div class="cph">
+          <div class="cpav"><i class="ti ti-robot"></i></div>
+          <div>
+            <div class="cpn">StudentAI</div>
+            <div class="cps"><span class="cpd"></span>En ligne · Maths</div>
+          </div>
+        </div>
+        <div class="cpm">
+          <div class="pm u">Résoudre $ax^2+bx+c=0$ comment ?</div>
+          <div id="lpm" class="pm a"></div>
+          <div id="lpd" class="pm dots">
+            <span class="dd"></span><span class="dd"></span
+            ><span class="dd"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fts">
+    <div class="ft">
+      <i class="ti ti-brain"></i>
+      <div class="ftl">
+        <div class="ftt">Explications adaptées</div>
+        <div class="ftd">Niveau ajusté à toi</div>
+      </div>
+    </div>
+    <div class="ft">
+      <i class="ti ti-bolt"></i>
+      <div class="ftl">
+        <div class="ftt">Réponse instantanée</div>
+        <div class="ftd">En quelques secondes</div>
+      </div>
+    </div>
+    <div class="ft">
+      <i class="ti ti-books"></i>
+      <div class="ftl">
+        <div class="ftt">Toutes les matières</div>
+        <div class="ftd">Un seul assistant</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 AUTH -->
+<div id="s2" class="scr">
+  <div class="ab">
+    <div class="logo" style="margin-bottom: auto">
+      <div class="logo-sq"><i class="ti ti-school"></i></div>
+      <span class="logo-t"
+        >Student<span style="color: var(--gold)">AI</span></span
+      >
+    </div>
+    <div class="ab-top">
+      <div class="abq">
+        "Les meilleurs étudiants ne travaillent pas seuls — ils ont
+        <em>le bon soutien.</em>"
+      </div>
+      <div class="abs">
+        StudentAI est le tuteur patient et disponible que tu mérites. Prêt à
+        expliquer jusqu'à ce que tu comprennes vraiment.
+      </div>
+      <div class="abst">
+        <div class="ast">
+          <div class="astn">2.4k</div>
+          <div class="astl">Étudiants</div>
+        </div>
+        <div class="ast">
+          <div class="astn">12+</div>
+          <div class="astl">Matières</div>
+        </div>
+        <div class="ast">
+          <div class="astn">24/7</div>
+          <div class="astl">Disponible</div>
+        </div>
+      </div>
+    </div>
+    <button class="ghost" onclick="go('s2', 's1')">
+      <i class="ti ti-arrow-left"></i>Retour
+    </button>
+  </div>
+  <div class="afw">
+    <div class="ac">
+      <div class="atabs">
+        <button class="atab on" id="tl" onclick="atab('login')">
+          Connexion
+        </button>
+        <button class="atab" id="tr" onclick="atab('register')">
+          Créer un compte
+        </button>
+      </div>
+      <div id="xf" class="fg">
+        <label class="fl">Ton prénom</label
+        ><input class="fi" type="text" id="ni" placeholder="Ex : Kouamé" />
+      </div>
+      <div class="fg">
+        <label class="fl">Email</label
+        ><input class="fi" type="email" placeholder="toi@email.com" />
+      </div>
+      <div class="fg">
+        <label class="fl">Mot de passe</label
+        ><input class="fi" type="password" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-g fsub" id="ab2" onclick="authNext()">
+        Se connecter <i class="ti ti-arrow-right"></i>
+      </button>
+      <div class="ffoot">
+        <span id="ft2">Pas de compte ?</span>
+        <button class="lbtn" id="fl2" onclick="atab('register')">
+          Créer un compte
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S3 ONBOARDING -->
+<div id="s3" class="scr">
+  <div class="obc">
+    <div class="obp">
+      <div class="opd cur" id="d1"></div>
+      <div class="opd" id="d2"></div>
+      <div class="opd" id="d3"></div>
+    </div>
+    <div class="obs on" id="ob1">
+      <div class="obi"><i class="ti ti-user-circle"></i></div>
+      <div class="obt">Comment on t'appelle ?</div>
+      <div class="obsu">
+        On va personnaliser ton expérience pour que StudentAI se sente vraiment
+        comme <span style="color: var(--gold)">ton</span> tuteur.
+      </div>
+      <input class="oi" id="oname" type="text" placeholder="Ton prénom ici…" />
+      <div class="obn">
+        <span></span
+        ><button class="btn btn-g" onclick="onext(2)">
+          Continuer <i class="ti ti-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+    <div class="obs" id="ob2">
+      <div class="obi"><i class="ti ti-school"></i></div>
+      <div class="obt">Quel est ton niveau ?</div>
+      <div class="obsu">
+        Pour adapter les explications à ton parcours actuel.
+      </div>
+      <div class="lg">
+        <div class="lc" onclick="sellc(this)">
+          <i class="ti ti-book"></i>
+          <div class="lct">Lycée</div>
+          <div class="lcs">Terminale & BTS</div>
+        </div>
+        <div class="lc" onclick="sellc(this)">
+          <i class="ti ti-certificate"></i>
+          <div class="lct">Licence</div>
+          <div class="lcs">L1 · L2 · L3</div>
+        </div>
+        <div class="lc" onclick="sellc(this)">
+          <i class="ti ti-star"></i>
+          <div class="lct">Master</div>
+          <div class="lcs">M1 · M2</div>
+        </div>
+        <div class="lc" onclick="sellc(this)">
+          <i class="ti ti-telescope"></i>
+          <div class="lct">Doctorat</div>
+          <div class="lcs">Thèse & Recherche</div>
+        </div>
+      </div>
+      <div class="obn">
+        <button class="ghost" onclick="onext(1)">
+          <i class="ti ti-arrow-left"></i>Retour</button
+        ><button class="btn btn-g" onclick="onext(3)">
+          Continuer <i class="ti ti-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+    <div class="obs" id="ob3">
+      <div class="obi"><i class="ti ti-books"></i></div>
+      <div class="obt">Tes matières prioritaires ?</div>
+      <div class="obsu">
+        Choisis celles sur lesquelles tu veux vraiment progresser.
+      </div>
+      <div class="scs">
+        <div class="sc" onclick="togsc(this)">
+          <i class="ti ti-math-function"></i>Maths
+        </div>
+        <div class="sc" onclick="togsc(this)">
+          <i class="ti ti-atom"></i>Physique
+        </div>
+        <div class="sc" onclick="togsc(this)">
+          <i class="ti ti-flask"></i>Chimie
+        </div>
+        <div class="sc" onclick="togsc(this)">
+          <i class="ti ti-trending-up"></i>Économie
+        </div>
+        <div class="sc" onclick="togsc(this)">
+          <i class="ti ti-language"></i>Anglais
+        </div>
+        <div class="sc" onclick="togsc(this)">
+          <i class="ti ti-code"></i>Informatique
+        </div>
+        <div class="sc" onclick="togsc(this)">
+          <i class="ti ti-dna"></i>Biologie
+        </div>
+        <div class="sc" onclick="togsc(this)">
+          <i class="ti ti-history"></i>Histoire
+        </div>
+      </div>
+      <div class="obn">
+        <button class="ghost" onclick="onext(2)">
+          <i class="ti ti-arrow-left"></i>Retour</button
+        ><button class="btn btn-g" onclick="go('s3', 's4')">
+          C'est parti ! <i class="ti ti-rocket"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 CHAT -->
+<div id="s4" class="scr">
+  <div class="sb">
+    <div class="sbl">
+      <div class="logo-sq" style="width: 24px; height: 24px">
+        <i class="ti ti-school" style="font-size: 13px"></i>
+      </div>
+      <span class="logo-t" style="font-size: 14px"
+        >Student<span style="color: var(--gold)">AI</span></span
+      >
+    </div>
+    <button class="snw" onclick="goDash()"><i class="ti ti-layout-dashboard"></i>Tableau de bord</button>
+    <button class="snw"><i class="ti ti-plus"></i>Nouvelle conversation</button>
+    <div class="ss">Matières</div>
+    <button
+      class="sbb on"
+      onclick="setsubj(this, 'Mathématiques', 'ti-math-function')"
+    >
+      <i class="ti ti-math-function"></i>Mathématiques
+    </button>
+    <button class="sbb" onclick="setsubj(this, 'Physique', 'ti-atom')">
+      <i class="ti ti-atom"></i>Physique
+    </button>
+    <button class="sbb" onclick="setsubj(this, 'Chimie', 'ti-flask')">
+      <i class="ti ti-flask"></i>Chimie
+    </button>
+    <button class="sbb" onclick="setsubj(this, 'Économie', 'ti-trending-up')">
+      <i class="ti ti-trending-up"></i>Économie
+    </button>
+    <button class="sbb" onclick="setsubj(this, 'Informatique', 'ti-code')">
+      <i class="ti ti-code"></i>Informatique
+    </button>
+    <div class="ss" style="margin-top: 6px">Cette semaine</div>
+    <div class="spr">
+      <div class="sprl">
+        <span>Sessions</span
+        ><span style="color: var(--teal); font-weight: 500">3 / 7</span>
+      </div>
+      <div class="sprb"><div class="sprf"></div></div>
+    </div>
+    <div class="ss">Récent</div>
+    <button class="sbb" style="opacity: 0.55; font-size: 10px">
+      <i class="ti ti-message"></i>Équations 2nd ordre
+    </button>
+    <button class="sbb" style="opacity: 0.55; font-size: 10px">
+      <i class="ti ti-message"></i>Loi de Faraday
+    </button>
+    <div class="sbf" onclick="openSet()" style="cursor:pointer">
+      <div class="sbav" id="chatAvatar"><i class="ti ti-user"></i></div>
+      <div>
+        <div class="sbn" id="uname">Étudiant(e)</div>
+        <div class="sblv" id="chatUlevel">Plan gratuit · Licence</div>
+      </div>
+    </div>
+  </div>
+  <div class="cm">
+    <div class="ct">
+      <div style="display: flex; align-items: center; gap: 13px">
+        <button class="ghost" onclick="go('s4', 's1')">
+          <i class="ti ti-arrow-left"></i>Accueil
+        </button>
+        <div class="cti">
+          <div class="ctio" id="ctio"><i class="ti ti-math-function"></i></div>
+          <div>
+            <div class="ctt" id="ctt">Mathématiques</div>
+            <div class="cts">Tuteur IA · Répond en quelques secondes</div>
+          </div>
+        </div>
+      </div>
+      <div class="ta">
+        <div class="ib" onclick="openQuiz()"><i class="ti ti-clipboard-list"></i></div>
+        <div class="ib" onclick="openHist()"><i class="ti ti-history"></i></div>
+        <div class="ib" onclick="openSet()"><i class="ti ti-settings"></i></div>
+      </div>
+    </div>
+    <div class="msgs" id="msgs">
+      <div class="wlc">
+        <i class="ti ti-sparkles"></i>
+        <div class="wt" id="wt">Bonjour ! Je suis là pour toi.</div>
+        <div class="ws">
+          Pose ta question. J'explique clairement, étape par étape, jusqu'à ce
+          que tu comprennes vraiment.
+        </div>
+        <div class="sgs">
+          <span class="sg" onclick="ssg(this)">Qu'est-ce qu'une dérivée ?</span>
+          <span class="sg" onclick="ssg(this)"
+            >Résoudre une équation du 2nd degré</span
+          >
+          <span class="sg" onclick="ssg(this)">Expliquer les limites</span>
+          <span class="sg" onclick="ssg(this)">Introduire les intégrales</span>
+        </div>
+      </div>
+    </div>
+    <div class="ib-bar">
+      <div class="att-prev" id="attPrev"></div>
+      <div class="iw">
+        <div class="ib-attach" onclick="document.getElementById('fileInp').click()">
+          <i class="ti ti-paperclip"></i>
+        </div>
+        <input
+          type="file"
+          id="fileInp"
+          multiple
+          accept="image/*,.pdf,.doc,.docx"
+          style="display: none"
+          onchange="onFiles(this.files)"
+        />
+        <textarea
+          id="mi"
+          placeholder="Pose ta question ici…"
+          rows="1"
+          onkeydown="hk(event)"
+          oninput="ar(this)"
+        ></textarea>
+        <button class="sb3" onclick="send()"><i class="ti ti-send"></i></button>
+      </div>
+      <div class="ih">
+        Entrée pour envoyer · Maj+Entrée pour sauter une ligne
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S5 DASHBOARD -->
+<div id="s5" class="scr">
+  <div class="sb">
+    <div class="sbl">
+      <div class="logo-sq" style="width: 24px; height: 24px">
+        <i class="ti ti-school" style="font-size: 13px"></i>
+      </div>
+      <span class="logo-t" style="font-size: 14px"
+        >Student<span style="color: var(--gold)">AI</span></span
+      >
+    </div>
+    <button class="snw" onclick="go('s5','s4')">
+      <i class="ti ti-message-circle"></i>Retour au chat
+    </button>
+    <div class="ss">Matières</div>
+    <button class="sbb on"><i class="ti ti-layout-dashboard"></i>Tableau de bord</button>
+    <div class="sbf" onclick="openSet()" style="cursor:pointer">
+      <div class="sbav" id="dashAvatar"><i class="ti ti-user"></i></div>
+      <div>
+        <div class="sbn" id="dashUname">Étudiant(e)</div>
+        <div class="sblv" id="dashUlevel">Plan gratuit · Licence</div>
+      </div>
+    </div>
+  </div>
+  <div class="cm">
+    <div class="dash-wrap">
+      <div class="dash-hd">
+        <div>
+          <h1>Tableau de bord</h1>
+          <p>Ta progression, tes sessions et tes distinctions</p>
+        </div>
+        <button class="ghost" onclick="go('s5','s4')">
+          <i class="ti ti-arrow-left"></i>Retour au chat
+        </button>
+      </div>
+
+      <div class="dash-stats">
+        <div class="dash-stat">
+          <div class="dash-stat-ic"><i class="ti ti-message-circle"></i></div>
+          <div class="dash-stat-v">27</div>
+          <div class="dash-stat-l">Questions posées</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-ic"><i class="ti ti-flame"></i></div>
+          <div class="dash-stat-v">3</div>
+          <div class="dash-stat-l">Jours de série</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-ic"><i class="ti ti-clipboard-check"></i></div>
+          <div class="dash-stat-v">8</div>
+          <div class="dash-stat-l">Quiz complétés</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-ic"><i class="ti ti-award"></i></div>
+          <div class="dash-stat-v" id="dashCertCount">0</div>
+          <div class="dash-stat-l">Certificats obtenus</div>
+        </div>
+      </div>
+
+      <div class="dash-sec-t"><i class="ti ti-chart-bar"></i>Progression par matière</div>
+      <div class="dash-subj-grid">
+        <div class="dash-subj-card">
+          <div class="dash-subj-top">
+            <div class="dash-subj-ic"><i class="ti ti-math-function"></i></div>
+            <div class="dash-subj-name">Mathématiques</div>
+            <div class="dash-subj-pct">78%</div>
+          </div>
+          <div class="dash-subj-bar"><div class="dash-subj-fill" style="width: 78%"></div></div>
+        </div>
+        <div class="dash-subj-card">
+          <div class="dash-subj-top">
+            <div class="dash-subj-ic"><i class="ti ti-atom"></i></div>
+            <div class="dash-subj-name">Physique</div>
+            <div class="dash-subj-pct">52%</div>
+          </div>
+          <div class="dash-subj-bar"><div class="dash-subj-fill" style="width: 52%"></div></div>
+        </div>
+        <div class="dash-subj-card">
+          <div class="dash-subj-top">
+            <div class="dash-subj-ic"><i class="ti ti-flask"></i></div>
+            <div class="dash-subj-name">Chimie</div>
+            <div class="dash-subj-pct">31%</div>
+          </div>
+          <div class="dash-subj-bar"><div class="dash-subj-fill" style="width: 31%"></div></div>
+        </div>
+        <div class="dash-subj-card">
+          <div class="dash-subj-top">
+            <div class="dash-subj-ic"><i class="ti ti-trending-up"></i></div>
+            <div class="dash-subj-name">Économie</div>
+            <div class="dash-subj-pct">15%</div>
+          </div>
+          <div class="dash-subj-bar"><div class="dash-subj-fill" style="width: 15%"></div></div>
+        </div>
+      </div>
+
+      <div class="dash-sec-t"><i class="ti ti-award"></i>Certificats &amp; distinctions</div>
+      <div class="cert-grid" id="certGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE MODAL -->
+<div class="ov center" id="certOv" onclick="if(event.target===this)closeCert()">
+  <div class="cert-doc-wrap">
+    <div class="cert-doc" id="certDocBody"></div>
+    <div class="cert-doc-ft">
+      <button class="ghost" style="flex:1; justify-content:center" onclick="closeCert()">
+        <i class="ti ti-x"></i>Fermer
+      </button>
+      <button class="snw" style="flex:1; margin:0" onclick="window.print()">
+        <i class="ti ti-printer"></i>Imprimer / PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- UNLOCK POPUP -->
+<div class="unlk-ov" id="unlkOv">
+  <div class="unlk-card" id="unlkCard">
+    <div class="unlk-burst"><i class="ti ti-award"></i></div>
+    <div class="unlk-eyebrow">Distinction débloquée</div>
+    <div class="unlk-name" id="unlkName">Certificat</div>
+    <div class="unlk-desc" id="unlkDesc">Bravo, continue comme ça !</div>
+    <button class="snw" style="width:100%; margin:0" onclick="closeUnlock()">
+      <i class="ti ti-eye"></i>Voir le certificat
+    </button>
+  </div>
+</div>
+
+<!-- HISTORY PANEL -->
+<div class="ov" id="histOv" onclick="if(event.target===this)closeHist()">
+  <div class="hist-pn">
+    <div class="hist-hd">
+      <div class="hist-ht"><i class="ti ti-history"></i>Historique</div>
+      <div class="hist-close" onclick="closeHist()">
+        <i class="ti ti-x"></i>
+      </div>
+    </div>
+    <div class="hist-search">
+      <input
+        class="fi"
+        type="text"
+        id="histSearch"
+        placeholder="Rechercher une conversation…"
+        oninput="renderHist()"
+      />
+    </div>
+    <div class="hist-body" id="histBody"></div>
+  </div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="ov" id="setOv" onclick="if(event.target===this)closeSet()">
+  <div class="set-pn">
+    <div class="hist-hd">
+      <div class="hist-ht"><i class="ti ti-settings"></i>Paramètres</div>
+      <div class="hist-close" onclick="closeSet()">
+        <i class="ti ti-x"></i>
+      </div>
+    </div>
+    <div class="set-body">
+      <div class="set-prof">
+        <div class="set-av" id="setAvatar"><i class="ti ti-user"></i></div>
+        <div>
+          <div class="set-pn-name" id="setName">Étudiant(e)</div>
+          <div class="set-pn-lv" id="setPnLv">Plan gratuit · Licence</div>
+        </div>
+      </div>
+
+      <div class="set-sec">
+        <div class="set-sec-t">Profil</div>
+        <div class="fg" style="margin-bottom: 10px">
+          <label class="fl">Prénom</label>
+          <input
+            class="fi"
+            type="text"
+            id="setNameInput"
+            placeholder="Ton prénom"
+            oninput="syncName(this.value)"
+          />
+        </div>
+        <div class="fg" style="margin-bottom: 0">
+          <label class="fl">Niveau</label>
+          <div class="seg">
+            <button class="seg-b on" onclick="setLevel(this,'Lycée')">Lycée</button>
+            <button class="seg-b" onclick="setLevel(this,'Licence')">Licence</button>
+            <button class="seg-b" onclick="setLevel(this,'Master')">Master</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="set-sec">
+        <div class="set-sec-t">Apparence</div>
+        <div class="set-row">
+          <div class="set-row-l">
+            <i class="ti ti-moon"></i>
+            <div>
+              <div class="set-row-tt">Thème sombre</div>
+              <div class="set-row-sub" id="themeSub">Activé</div>
+            </div>
+          </div>
+          <button class="sw on" id="swTheme" onclick="toggleTheme(this)"></button>
+        </div>
+      </div>
+
+      <div class="set-sec">
+        <div class="set-sec-t">Notifications</div>
+        <div class="set-row">
+          <div class="set-row-l">
+            <i class="ti ti-bell"></i>
+            <div>
+              <div class="set-row-tt">Rappels de session</div>
+              <div class="set-row-sub">Encouragements quotidiens</div>
+            </div>
+          </div>
+          <button class="sw on" onclick="toggleSw(this)"></button>
+        </div>
+        <div class="set-row">
+          <div class="set-row-l">
+            <i class="ti ti-mail"></i>
+            <div>
+              <div class="set-row-tt">Résumé hebdomadaire</div>
+              <div class="set-row-sub">Par email</div>
+            </div>
+          </div>
+          <button class="sw" onclick="toggleSw(this)"></button>
+        </div>
+        <div class="set-row">
+          <div class="set-row-l">
+            <i class="ti ti-volume"></i>
+            <div>
+              <div class="set-row-tt">Sons</div>
+              <div class="set-row-sub">Notifications sonores</div>
+            </div>
+          </div>
+          <button class="sw" onclick="toggleSw(this)"></button>
+        </div>
+      </div>
+
+      <div class="set-sec">
+        <div class="set-sec-t">Matières actives</div>
+        <div class="set-chips" id="setSubjChips">
+          <span class="set-chip sel" onclick="togsc(this)"
+            ><i class="ti ti-math-function"></i>Maths</span
+          >
+          <span class="set-chip sel" onclick="togsc(this)"
+            ><i class="ti ti-atom"></i>Physique</span
+          >
+          <span class="set-chip" onclick="togsc(this)"
+            ><i class="ti ti-flask"></i>Chimie</span
+          >
+          <span class="set-chip" onclick="togsc(this)"
+            ><i class="ti ti-trending-up"></i>Économie</span
+          >
+          <span class="set-chip" onclick="togsc(this)"
+            ><i class="ti ti-language"></i>Anglais</span
+          >
+          <span class="set-chip" onclick="togsc(this)"
+            ><i class="ti ti-code"></i>Informatique</span
+          >
+        </div>
+      </div>
+
+      <div class="set-sec">
+        <div class="set-sec-t">Compte</div>
+        <button class="set-logout" onclick="logout()">
+          <i class="ti ti-logout"></i>Se déconnecter
+        </button>
+        <button class="set-danger">
+          <i class="ti ti-trash"></i>Supprimer mon compte
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ PANEL -->
+<div class="ov center" id="quizOv" onclick="if(event.target===this)closeQuiz()">
+  <div class="qz-pn">
+    <div class="qz-hd">
+      <div class="hist-ht"><i class="ti ti-clipboard-list"></i><span id="qzTitle">Quiz</span></div>
+      <div class="hist-close" onclick="closeQuiz()">
+        <i class="ti ti-x"></i>
+      </div>
+    </div>
+    <div class="qz-body" id="qzBody"></div>
+    <div class="qz-ft" id="qzFt"></div>
+  </div>
+</div>
+
+<script>
+  const DB = {
+    "Qu'est-ce qu'une dérivée ?": {
+      i: "La dérivée mesure la vitesse de variation d'une fonction. C'est la pente de la tangente à la courbe en un point.",
+      s: [
+        "On note la dérivée de $f(x)$ par $f'(x)$. Elle mesure comment $f$ change quand $x$ varie.",
+        "Règle de base : si $f(x) = x^n$, alors $f'(x) = nx^{n-1}$",
+        "Exemple concret : $f(x) = x^3$ donne $f'(x) = 3x^2$. En $x=2$, la pente vaut $3 \\cdot 4 = 12$.",
+      ],
+      b: "Le calcul différentiel n'a plus de secrets pour toi",
+    },
+    "Résoudre une équation du 2nd degré": {
+      i: "Une équation du 2nd degré a la forme $ax^2 + bx + c = 0$. On la résout grâce au discriminant.",
+      s: [
+        "Calcule $\\Delta = b^2 - 4ac$",
+        "Si $\\Delta > 0$ : deux solutions $x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}$",
+        "Si $\\Delta = 0$ : une solution $x = \\frac{-b}{2a}$. Si $\\Delta < 0$ : aucune solution réelle.",
+      ],
+      b: "Le discriminant n'a plus de secrets pour toi !",
+    },
+    "Expliquer les limites": {
+      i: "Une limite décrit le comportement de $f(x)$ quand $x$ se rapproche d'une valeur sans l'atteindre.",
+      s: [
+        "$\\lim_{x \\to a} f(x) = L$ : la fonction se rapproche de $L$ quand $x$ tend vers $a$",
+        "Pour une forme $\\frac{0}{0}$, on factorise. Pour $\\frac{\\infty}{\\infty}$, on divise par le terme dominant.",
+        "Astuce : teste d'abord la valeur directement avant de chercher une technique spéciale.",
+      ],
+      b: "Tu maîtrises maintenant l'intuition des limites",
+    },
+    "Introduire les intégrales": {
+      i: "L'intégrale calcule l'aire sous une courbe — c'est l'opération inverse de la dérivée.",
+      s: [
+        "$\\int x^n dx = \\frac{x^{n+1}}{n+1} + C$. Exemple : $\\int x^2 dx = \\frac{x^3}{3} + C$",
+        "L'intégrale définie $\\int_a^b f(x) dx$ donne l'aire exacte entre $a$ et $b$",
+        "Théorème fondamental : $\\int_a^b f'(x)dx = f(b) - f(a)$",
+      ],
+      b: "Dérivées et intégrales sont maintenant connectées dans ta tête",
+    },
+    default: {
+      i: "Excellente question ! Voici une explication claire et structurée.",
+      s: [
+        "On commence par identifier les éléments clés du problème",
+        "On applique la méthode appropriée étape par étape",
+        "On vérifie le résultat pour s'assurer de sa cohérence",
+      ],
+      b: "Continue comme ça, tu progresses vraiment",
+    },
+  };
+  const alts = [
+    "Voici une autre façon de voir les choses, avec un exemple concret...",
+    "Reprenons avec une analogie différente pour que ça soit plus clair...",
+    "Approchons ça sous un angle visuel...",
+  ];
+  let busy = false,
+    obSt = 1;
+  const userState = { name: "", level: "Lycée" };
+
+  /* ===== HISTORY ===== */
+  const histData = [
+    {
+      id: "h1",
+      subj: "Mathématiques",
+      icon: "ti-math-function",
+      title: "Équations du 2nd degré",
+      preview: "Le discriminant Δ = b² - 4ac révèle tout...",
+      time: "Aujourd'hui · 10:24",
+      group: "Aujourd'hui",
+    },
+    {
+      id: "h2",
+      subj: "Mathématiques",
+      icon: "ti-math-function",
+      title: "Qu'est-ce qu'une dérivée ?",
+      preview: "La dérivée mesure la vitesse de variation...",
+      time: "Aujourd'hui · 09:02",
+      group: "Aujourd'hui",
+    },
+    {
+      id: "h3",
+      subj: "Physique",
+      icon: "ti-atom",
+      title: "Loi de Faraday",
+      preview: "L'induction électromagnétique se produit...",
+      time: "Hier · 18:40",
+      group: "Hier",
+    },
+    {
+      id: "h4",
+      subj: "Mathématiques",
+      icon: "ti-math-function",
+      title: "Introduire les intégrales",
+      preview: "L'intégrale calcule l'aire sous une courbe...",
+      time: "Hier · 14:15",
+      group: "Hier",
+    },
+    {
+      id: "h5",
+      subj: "Chimie",
+      icon: "ti-flask",
+      title: "Équilibrer une réaction chimique",
+      preview: "On compte les atomes de chaque élément...",
+      time: "Il y a 3 jours",
+      group: "Cette semaine",
+    },
+    {
+      id: "h6",
+      subj: "Économie",
+      icon: "ti-trending-up",
+      title: "Offre et demande",
+      preview: "Le prix d'équilibre se situe à l'intersection...",
+      time: "Il y a 5 jours",
+      group: "Cette semaine",
+    },
+    {
+      id: "h7",
+      subj: "Informatique",
+      icon: "ti-code",
+      title: "Comprendre la récursivité",
+      preview: "Une fonction récursive s'appelle elle-même...",
+      time: "Il y a 12 jours",
+      group: "Plus ancien",
+    },
+  ];
+  let activeHistId = null;
+
+  function openHist() {
+    document.getElementById("histOv").classList.add("on");
+    renderHist();
+  }
+  function closeHist() {
+    document.getElementById("histOv").classList.remove("on");
+  }
+  function renderHist() {
+    const body = document.getElementById("histBody");
+    const q = (document.getElementById("histSearch").value || "")
+      .trim()
+      .toLowerCase();
+    const filtered = histData.filter(
+      (h) =>
+        !q ||
+        h.title.toLowerCase().includes(q) ||
+        h.subj.toLowerCase().includes(q),
+    );
+    if (!filtered.length) {
+      body.innerHTML = `<div class="hist-empty"><i class="ti ti-message-off"></i>Aucune conversation trouvée</div>`;
+      return;
+    }
+    const groups = {};
+    filtered.forEach((h) => {
+      (groups[h.group] = groups[h.group] || []).push(h);
+    });
+    let html = "";
+    Object.keys(groups).forEach((g) => {
+      html += `<div class="hist-grp-t">${g}</div>`;
+      groups[g].forEach((h) => {
+        html += `
+          <div class="hist-item${h.id === activeHistId ? " active" : ""}" onclick="loadConv('${h.id}')">
+            <div class="hist-ic"><i class="ti ${h.icon}"></i></div>
+            <div class="hist-tx">
+              <div class="hist-tt">${h.title}</div>
+              <div class="hist-pv">${h.preview}</div>
+              <div class="hist-meta">
+                <span class="hist-sub">${h.subj}</span>
+                <span class="hist-dot2"></span>
+                <span class="hist-time">${h.time}</span>
+              </div>
+            </div>
+            <button class="hist-del" onclick="event.stopPropagation();delConv('${h.id}')">
+              <i class="ti ti-trash"></i>
+            </button>
+          </div>`;
+      });
+    });
+    body.innerHTML = html;
+  }
+  function delConv(id) {
+    const i = histData.findIndex((h) => h.id === id);
+    if (i > -1) histData.splice(i, 1);
+    renderHist();
+  }
+  function loadConv(id) {
+    const h = histData.find((x) => x.id === id);
+    if (!h) return;
+    stopSpeak();
+    activeHistId = id;
+    document.querySelectorAll(".sbb").forEach((b) => b.classList.remove("on"));
+    document.getElementById("ctt").textContent = h.subj;
+    document.getElementById("ctio").innerHTML = `<i class="ti ${h.icon}"></i>`;
+    const d = DB[h.title] || DB.default;
+    const msgs = document.getElementById("msgs");
+    msgs.innerHTML = "";
+    addMsg("user", h.title);
+    let resp = buildResp(d);
+    resp += `<button class="rxb" data-q="${h.title.replace(/"/g, "&quot;")}" onclick="reexplain(this)"><i class="ti ti-refresh"></i>Réexplique autrement</button>`;
+    addMsg("ai", resp);
+    closeHist();
+  }
+
+  /* ===== SETTINGS ===== */
+  function openSet() {
+    document.getElementById("setOv").classList.add("on");
+    const inp = document.getElementById("setNameInput");
+    if (inp) inp.value = userState.name;
+    document.querySelectorAll("#setOv .seg-b").forEach((b) => {
+      b.classList.toggle("on", b.textContent.trim() === userState.level);
+    });
+  }
+  function closeSet() {
+    document.getElementById("setOv").classList.remove("on");
+  }
+  function logout() {
+    closeSet();
+    const active = document.querySelector(".scr.on");
+    const fromId = active ? active.id : "s4";
+    if (fromId !== "s1") go(fromId, "s1");
+    userState.name = "";
+    userState.level = "Lycée";
+  }
+  function toggleSw(el) {
+    el.classList.toggle("on");
+  }
+  function toggleTheme(el) {
+    el.classList.toggle("on");
+    const isDark = el.classList.contains("on");
+    document.body.classList.toggle("light", !isDark);
+    const sub = document.getElementById("themeSub");
+    if (sub) sub.textContent = isDark ? "Activé" : "Désactivé";
+  }
+  function togsc(el) {
+    el.classList.toggle("sel");
+  }
+  function getInitials(name) {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  function syncUserUI() {
+    const name = userState.name.trim() || "Étudiant(e)";
+    const levelLabel = "Plan gratuit · " + userState.level;
+    const initials = getInitials(userState.name);
+    const avHtml = initials
+      ? `<span>${initials}</span>`
+      : `<i class="ti ti-user"></i>`;
+
+    document.getElementById("uname").textContent = name;
+    document.getElementById("setName").textContent = name;
+    const dashU = document.getElementById("dashUname");
+    if (dashU) dashU.textContent = name;
+
+    document.getElementById("chatUlevel").textContent = levelLabel;
+    document.getElementById("setPnLv").textContent = levelLabel;
+    const dashL = document.getElementById("dashUlevel");
+    if (dashL) dashL.textContent = levelLabel;
+
+    document.getElementById("chatAvatar").innerHTML = avHtml;
+    document.getElementById("setAvatar").innerHTML = avHtml;
+    const dashAv = document.getElementById("dashAvatar");
+    if (dashAv) dashAv.innerHTML = avHtml;
+
+    const wt = document.getElementById("wt");
+    if (wt && userState.name.trim())
+      wt.textContent = `Bonjour ${userState.name.trim()} ! Je suis là pour toi.`;
+  }
+  function setLevel(el, lv) {
+    el.parentElement
+      .querySelectorAll(".seg-b")
+      .forEach((b) => b.classList.remove("on"));
+    el.classList.add("on");
+    userState.level = lv;
+    syncUserUI();
+  }
+  function syncName(v) {
+    userState.name = v;
+    syncUserUI();
+  }
+
+  /* ===== QUIZ ===== */
+  const quizBank = {
+    Mathématiques: {
+      icon: "ti-math-function",
+      questions: [
+        {
+          q: "Quelle est la dérivée de $f(x) = x^3$ ?",
+          opts: ["$3x^2$", "$x^2$", "$3x$", "$x^4/4$"],
+          correct: 0,
+          fb: "La règle dit : si $f(x)=x^n$, alors $f'(x)=nx^{n-1}$. Ici $n=3$, donc $f'(x)=3x^2$.",
+        },
+        {
+          q: "Pour $ax^2+bx+c=0$, que vaut le discriminant Δ ?",
+          opts: ["$a^2 - 4bc$", "$b^2 - 4ac$", "$b^2 + 4ac$", "$2b - 4ac$"],
+          correct: 1,
+          fb: "Le discriminant est Δ = b² − 4ac. Son signe indique le nombre de solutions réelles.",
+        },
+        {
+          q: "Si Δ = 0, combien de solutions a l'équation ?",
+          opts: ["Aucune", "Une seule", "Deux", "Une infinité"],
+          correct: 1,
+          fb: "Quand Δ = 0, il y a une unique solution : $x = -b/(2a)$.",
+        },
+        {
+          q: "Que représente $\\int_a^b f(x)\\,dx$ ?",
+          opts: [
+            "La pente de f en a",
+            "L'aire sous la courbe entre a et b",
+            "La limite de f en b",
+            "La dérivée seconde de f",
+          ],
+          correct: 1,
+          fb: "L'intégrale définie calcule l'aire algébrique entre la courbe et l'axe des x, de a à b.",
+        },
+      ],
+    },
+    Physique: {
+      icon: "ti-atom",
+      questions: [
+        {
+          q: "Quelle loi décrit l'induction électromagnétique ?",
+          opts: ["Loi de Coulomb", "Loi de Faraday", "Loi d'Ohm", "Loi de Newton"],
+          correct: 1,
+          fb: "La loi de Faraday relie la variation de flux magnétique à la force électromotrice induite.",
+        },
+        {
+          q: "Quelle est l'unité de la force dans le Système international ?",
+          opts: ["Le watt", "Le joule", "Le newton", "Le pascal"],
+          correct: 2,
+          fb: "La force se mesure en newtons (N), d'après la 2e loi de Newton : F = m·a.",
+        },
+        {
+          q: "Que vaut approximativement la vitesse de la lumière dans le vide ?",
+          opts: ["3×10⁵ m/s", "3×10⁶ m/s", "3×10⁸ m/s", "3×10¹⁰ m/s"],
+          correct: 2,
+          fb: "La vitesse de la lumière dans le vide est d'environ 3×10⁸ m/s (299 792 458 m/s exactement).",
+        },
+      ],
+    },
+    Chimie: {
+      icon: "ti-flask",
+      questions: [
+        {
+          q: "Que doit-on conserver lors de l'équilibrage d'une réaction chimique ?",
+          opts: [
+            "Le volume",
+            "Le nombre d'atomes de chaque élément",
+            "La couleur des réactifs",
+            "La température",
+          ],
+          correct: 1,
+          fb: "Une réaction équilibrée a le même nombre d'atomes de chaque élément des deux côtés.",
+        },
+        {
+          q: "Quel est le pH d'une solution neutre à 25°C ?",
+          opts: ["0", "7", "14", "1"],
+          correct: 1,
+          fb: "Une solution neutre a un pH de 7 à 25°C — ni acide, ni basique.",
+        },
+      ],
+    },
+    Économie: {
+      icon: "ti-trending-up",
+      questions: [
+        {
+          q: "Le prix d'équilibre se situe où ?",
+          opts: [
+            "Au prix le plus bas possible",
+            "À l'intersection de l'offre et de la demande",
+            "Au prix fixé par l'État",
+            "Au coût de production",
+          ],
+          correct: 1,
+          fb: "Le prix d'équilibre est celui où la quantité offerte égale la quantité demandée.",
+        },
+      ],
+    },
+    Informatique: {
+      icon: "ti-code",
+      questions: [
+        {
+          q: "Qu'est-ce qu'une fonction récursive ?",
+          opts: [
+            "Une fonction sans paramètres",
+            "Une fonction qui s'appelle elle-même",
+            "Une fonction qui ne retourne rien",
+            "Une boucle infinie",
+          ],
+          correct: 1,
+          fb: "Une fonction récursive s'appelle elle-même, généralement avec un cas de base pour s'arrêter.",
+        },
+      ],
+    },
+  };
+  let qzState = { subj: null, idx: 0, score: 0, answered: false };
+
+  function openQuiz() {
+    document.getElementById("quizOv").classList.add("on");
+    qzState = { subj: null, idx: 0, score: 0, answered: false };
+    renderQuizIntro();
+  }
+  function closeQuiz() {
+    document.getElementById("quizOv").classList.remove("on");
+  }
+  function renderQuizIntro() {
+    document.getElementById("qzTitle").textContent = "Quiz";
+    const subjects = Object.keys(quizBank);
+    document.getElementById("qzBody").innerHTML = `
+      <div class="qz-intro">
+        <i class="ti ti-clipboard-list"></i>
+        <h3>Teste tes connaissances</h3>
+        <p>Choisis une matière pour démarrer un quiz rapide et vérifier ce que tu as retenu.</p>
+        <div class="qz-subj-pick">
+          ${subjects
+            .map(
+              (s) => `
+            <div class="qz-subj-bt" onclick="pickQuizSubj('${s}')">
+              <i class="ti ${quizBank[s].icon}"></i>
+              <span>${s}</span>
+            </div>`,
+            )
+            .join("")}
+        </div>
+      </div>`;
+    document.getElementById("qzFt").innerHTML = "";
+  }
+  function pickQuizSubj(subj) {
+    qzState = { subj, idx: 0, score: 0, answered: false };
+    renderQuizQ();
+  }
+  function renderQuizQ() {
+    const bank = quizBank[qzState.subj];
+    const total = bank.questions.length;
+    const q = bank.questions[qzState.idx];
+    document.getElementById("qzTitle").textContent = qzState.subj;
+    document.getElementById("qzBody").innerHTML = `
+      <div class="qz-prog">
+        <div class="qz-prog-bar"><div class="qz-prog-f" style="width:${(qzState.idx / total) * 100}%"></div></div>
+        <div class="qz-prog-t">${qzState.idx + 1} / ${total}</div>
+      </div>
+      <div class="qz-q">${rm(q.q)}</div>
+      <div id="qzOpts">
+        ${q.opts
+          .map(
+            (o, i) => `
+          <div class="qz-opt" onclick="answerQuiz(${i})">
+            <div class="qz-opt-l">${String.fromCharCode(65 + i)}</div>
+            <div class="qz-opt-tx">${rm(o)}</div>
+          </div>`,
+          )
+          .join("")}
+      </div>
+      <div id="qzFbZone"></div>`;
+    document.getElementById("qzFt").innerHTML = "";
+    qzState.answered = false;
+  }
+  function answerQuiz(choice) {
+    if (qzState.answered) return;
+    qzState.answered = true;
+    const bank = quizBank[qzState.subj];
+    const q = bank.questions[qzState.idx];
+    const isCorrect = choice === q.correct;
+    if (isCorrect) qzState.score++;
+    document.querySelectorAll("#qzOpts .qz-opt").forEach((el, i) => {
+      el.classList.add("disabled");
+      if (i === q.correct) el.classList.add("correct");
+      else if (i === choice) el.classList.add("wrong");
+    });
+    document.getElementById("qzFbZone").innerHTML = `
+      <div class="qz-fb ${isCorrect ? "ok" : "ko"}">
+        <i class="ti ${isCorrect ? "ti-circle-check" : "ti-circle-x"}"></i>
+        <div>${rm(q.fb)}</div>
+      </div>`;
+    const isLast = qzState.idx === bank.questions.length - 1;
+    document.getElementById("qzFt").innerHTML = `
+      <button class="snw" style="width:100%;margin:0" onclick="${isLast ? "renderQuizRes()" : "nextQuiz()"}">
+        ${isLast ? "Voir mon score" : "Question suivante"}
+        <i class="ti ti-arrow-right"></i>
+      </button>`;
+  }
+  function nextQuiz() {
+    qzState.idx++;
+    renderQuizQ();
+  }
+  function renderQuizRes() {
+    const bank = quizBank[qzState.subj];
+    const total = bank.questions.length;
+    const pct = Math.round((qzState.score / total) * 100);
+    let msg = "Continue à t'entraîner, tu vas progresser !";
+    if (pct === 100) msg = "Score parfait, bravo !";
+    else if (pct >= 70) msg = "Très bon niveau sur cette matière !";
+    else if (pct >= 50) msg = "Pas mal, encore un peu de pratique !";
+    document.getElementById("qzTitle").textContent = "Résultat";
+    document.getElementById("qzBody").innerHTML = `
+      <div class="qz-res">
+        <div class="qz-res-ring" style="--pct:${pct}">
+          <span class="qz-res-pct">${pct}%</span>
+        </div>
+        <h3>${qzState.score} / ${total} bonnes réponses</h3>
+        <p>${msg}</p>
+      </div>`;
+    document.getElementById("qzFt").innerHTML = `
+      <div style="display:flex;gap:8px">
+        <button class="ghost" style="flex:1" onclick="renderQuizIntro()">
+          <i class="ti ti-arrow-left"></i>Autre matière
+        </button>
+        <button class="snw" style="flex:1;margin:0" onclick="pickQuizSubj('${qzState.subj}')">
+          <i class="ti ti-refresh"></i>Recommencer
+        </button>
+      </div>`;
+    const c2 = certBank.find((c) => c.id === "c2");
+    if (pct === 100 && c2 && !c2.unlocked) {
+      closeQuiz();
+      setTimeout(() => unlockCert("c2"), 350);
+    }
+  }
+
+  /* ===== FILE UPLOAD ===== */
+  let attachments = [];
+  function fmtSize(b) {
+    if (b < 1024) return b + " o";
+    if (b < 1024 * 1024) return Math.round(b / 1024) + " Ko";
+    return (b / (1024 * 1024)).toFixed(1) + " Mo";
+  }
+  function fileIcon(type) {
+    if (type === "application/pdf") return "ti-file-type-pdf";
+    if (type.includes("word")) return "ti-file-type-doc";
+    return "ti-file";
+  }
+  function onFiles(files) {
+    Array.from(files).forEach((f) => {
+      const isImg = f.type.startsWith("image/");
+      const item = { id: "a" + Date.now() + Math.random(), file: f, isImg, url: null };
+      attachments.push(item);
+      if (isImg) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          item.url = e.target.result;
+          renderAtt();
+        };
+        reader.readAsDataURL(f);
+      }
+    });
+    renderAtt();
+    document.getElementById("fileInp").value = "";
+  }
+  function removeAttach(id) {
+    attachments = attachments.filter((a) => a.id !== id);
+    renderAtt();
+  }
+  function renderAtt() {
+    const prev = document.getElementById("attPrev");
+    if (!attachments.length) {
+      prev.innerHTML = "";
+      return;
+    }
+    prev.innerHTML = attachments
+      .map(
+        (a) => `
+        <div class="att-chip">
+          ${
+            a.isImg
+              ? `<img class="att-chip-th" src="${a.url || ""}" />`
+              : `<div class="att-chip-ic"><i class="ti ${fileIcon(a.file.type)}"></i></div>`
+          }
+          <div>
+            <div class="att-chip-name">${a.file.name}</div>
+            <div class="att-chip-size">${fmtSize(a.file.size)}</div>
+          </div>
+          <div class="att-chip-x" onclick="removeAttach('${a.id}')"><i class="ti ti-x"></i></div>
+        </div>`,
+      )
+      .join("");
+  }
+  function buildAttHtml(atts) {
+    if (!atts.length) return "";
+    return `<div class="msg-att">${atts
+      .map((a) =>
+        a.isImg
+          ? `<img class="msg-att-img" src="${a.url || ""}" />`
+          : `<div class="msg-att-file"><i class="ti ${fileIcon(a.file.type)}" style="color:var(--gold)"></i><span>${a.file.name}</span></div>`,
+      )
+      .join("")}</div>`;
+  }
+
+
+  function go(from, to) {
+    if (typeof stopSpeak === "function") stopSpeak();
+    const f = document.getElementById(from),
+      t = document.getElementById(to);
+    f.classList.remove("on");
+    f.classList.add("out");
+    setTimeout(() => f.classList.remove("out"), 260);
+    t.classList.add("on");
+    if (to === "s4") {
+      const n =
+        document.getElementById("oname")?.value ||
+        document.getElementById("ni")?.value ||
+        "";
+      if (n) userState.name = n;
+      syncUserUI();
+    }
+  }
+  function goDash() {
+    go("s4", "s5");
+    renderCertGrid();
+  }
+
+  /* ===== CERTIFICATES ===== */
+  const certBank = [
+    {
+      id: "c1",
+      name: "Premier pas",
+      sub: "1er quiz complété",
+      icon: "ti-flag",
+      unlocked: true,
+      desc: "Décerné pour avoir complété ton tout premier quiz sur StudentAI.",
+      date: "12 juin 2026",
+    },
+    {
+      id: "c2",
+      name: "Sans-faute",
+      sub: "Score parfait à un quiz",
+      icon: "ti-star",
+      unlocked: false,
+      desc: "Décerné pour avoir obtenu un score de 100% à un quiz, sans aucune erreur.",
+    },
+    {
+      id: "c3",
+      name: "Esprit mathématique",
+      sub: "Maîtrise des bases en maths",
+      icon: "ti-math-function",
+      unlocked: true,
+      desc: "Décerné pour une progression solide et constante en mathématiques.",
+      date: "18 juin 2026",
+    },
+    {
+      id: "c4",
+      name: "Curieux assidu",
+      sub: "Série de 7 jours actifs",
+      icon: "ti-flame",
+      unlocked: false,
+      desc: "Décerné pour s'être connecté et avoir étudié 7 jours d'affilée.",
+    },
+    {
+      id: "c5",
+      name: "Explorateur",
+      sub: "3 matières différentes étudiées",
+      icon: "ti-compass",
+      unlocked: false,
+      desc: "Décerné pour avoir exploré au moins trois matières distinctes.",
+    },
+    {
+      id: "c6",
+      name: "Marathonien",
+      sub: "50 questions posées",
+      icon: "ti-trophy",
+      unlocked: false,
+      desc: "Décerné pour avoir posé 50 questions au tuteur IA.",
+    },
+    {
+      id: "c7",
+      name: "Physicien en herbe",
+      sub: "Maîtrise des bases en physique",
+      icon: "ti-atom",
+      unlocked: false,
+      desc: "Décerné pour une progression solide et constante en physique.",
+    },
+    {
+      id: "c8",
+      name: "Polyvalent",
+      sub: "Quiz réussi dans 4 matières",
+      icon: "ti-puzzle",
+      unlocked: false,
+      desc: "Décerné pour avoir réussi un quiz dans quatre matières différentes.",
+    },
+  ];
+  
+  function renderCertGrid() {
+    const grid = document.getElementById("certGrid");
+    if (!grid) return;
+    grid.innerHTML = certBank
+      .map(
+        (c) => `
+        <div class="cert-card ${c.unlocked ? "" : "locked"}" onclick="${c.unlocked ? `openCert('${c.id}')` : ""}">
+          <div class="cert-ic"><i class="ti ${c.unlocked ? c.icon : "ti-lock"}"></i></div>
+          <div class="cert-name">${c.name}</div>
+          <div class="cert-sub">${c.sub}</div>
+        </div>`,
+      )
+      .join("");
+    const count = certBank.filter((c) => c.unlocked).length;
+    const counter = document.getElementById("dashCertCount");
+    if (counter) counter.textContent = count;
+  }
+
+  function openCert(id) {
+    const c = certBank.find((x) => x.id === id);
+    if (!c || !c.unlocked) return;
+    document.getElementById("certDocBody").innerHTML = `
+      <div class="cert-doc-inner">
+        <div class="cert-doc-brand">Student<span style="color:#b5841f">AI</span></div>
+        <div class="cert-doc-ic"><i class="ti ${c.icon}"></i></div>
+        <div class="cert-doc-t">Certificat de réussite</div>
+        <div class="cert-doc-name">${c.name}</div>
+        <div class="cert-doc-desc">${c.desc}</div>
+        <div class="cert-doc-recip">${userState.name.trim() || "Étudiant(e)"}</div>
+        <div class="cert-doc-date">Délivré le ${c.date || "—"}</div>
+      </div>`;
+    document.getElementById("certOv").classList.add("on");
+  }
+  function closeCert() {
+    document.getElementById("certOv").classList.remove("on");
+  }
+
+  /* ===== UNLOCK POPUP ===== */
+  function spawnConfetti(card) {
+    const colors = ["#f5a623", "#fad07a", "#3ecfc5", "#e8f2ff"];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("div");
+      el.className = "confetti";
+      el.style.left = Math.random() * 100 + "%";
+      el.style.background = colors[i % colors.length];
+      el.style.animationDelay = Math.random() * 0.3 + "s";
+      el.style.transform = `rotate(${Math.random() * 360}deg)`;
+      card.appendChild(el);
+      setTimeout(() => el.remove(), 1700);
+    }
+  }
+  function unlockCert(id) {
+    const c = certBank.find((x) => x.id === id);
+    if (!c || c.unlocked) return;
+    c.unlocked = true;
+    c.date = new Date().toLocaleDateString("fr-FR", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+    pendingUnlockId = id;
+    document.getElementById("unlkName").textContent = c.name;
+    document.getElementById("unlkDesc").textContent = c.desc;
+    const ov = document.getElementById("unlkOv");
+    ov.classList.add("on");
+    spawnConfetti(document.getElementById("unlkCard"));
+  }
+  let pendingUnlockId = null;
+  function closeUnlock() {
+    document.getElementById("unlkOv").classList.remove("on");
+    if (pendingUnlockId) {
+      const id = pendingUnlockId;
+      pendingUnlockId = null;
+      setTimeout(() => openCert(id), 200);
+    }
+  }
+  function authNext() {
+    const tab = document.getElementById("tl").classList.contains("on")
+      ? "login"
+      : "register";
+    go("s2", tab === "login" ? "s4" : "s3");
+  }
+  function atab(t) {
+    const ef = document.getElementById("xf"),
+      tl = document.getElementById("tl"),
+      tr = document.getElementById("tr");
+    const ab = document.getElementById("ab2"),
+      ft = document.getElementById("ft2"),
+      fl = document.getElementById("fl2");
+    if (t === "register") {
+      ef.style.display = "block";
+      tl.classList.remove("on");
+      tr.classList.add("on");
+      ab.innerHTML = 'Créer mon compte <i class="ti ti-arrow-right"></i>';
+      ft.textContent = "Déjà inscrit ?";
+      fl.textContent = "Se connecter";
+      fl.onclick = () => atab("login");
+    } else {
+      ef.style.display = "none";
+      tr.classList.remove("on");
+      tl.classList.add("on");
+      ab.innerHTML = 'Se connecter <i class="ti ti-arrow-right"></i>';
+      ft.textContent = "Pas de compte ?";
+      fl.textContent = "Créer un compte";
+      fl.onclick = () => atab("register");
+    }
+  }
+  function onext(n) {
+    document.getElementById("ob" + obSt).classList.remove("on");
+    document.getElementById("ob" + n).classList.add("on");
+    ["d1", "d2", "d3"].forEach((id, i) => {
+      const d = document.getElementById(id);
+      d.className = "opd" + (i + 1 < n ? " done" : i + 1 === n ? " cur" : "");
+    });
+    obSt = n;
+  }
+  function sellc(el) {
+    document.querySelectorAll(".lc").forEach((c) => c.classList.remove("sel"));
+    el.classList.add("sel");
+  }
+  function togsc(el) {
+    el.classList.toggle("sel");
+  }
+  function setsubj(btn, name, icon) {
+    document.querySelectorAll(".sbb").forEach((b) => b.classList.remove("on"));
+    btn.classList.add("on");
+    document.getElementById("ctt").textContent = name;
+    document.getElementById("ctio").innerHTML = `<i class="ti ${icon}"></i>`;
+  }
+  function ar(el) {
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 90) + "px";
+  }
+  function hk(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send();
+    }
+  }
+  function ssg(el) {
+    document.getElementById("mi").value = el.textContent;
+    send();
+  }
+  function rm(t) {
+    return t.replace(/\$([^$]+)\$/g, '<em class="me">$1</em>');
+  }
+
+  /* ===== VOICE READOUT ===== */
+  const voxSupported = "speechSynthesis" in window;
+  let voxCurrentId = null;
+  let voxUtterance = null;
+  function cleanForSpeech(text) {
+    return text
+      .replace(/\$/g, "")
+      .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1 sur $2")
+      .replace(/\^2/g, " au carré")
+      .replace(/\^3/g, " au cube")
+      .replace(/\\sqrt/g, "racine carrée de")
+      .replace(/\\cdot/g, "fois")
+      .replace(/\\pm/g, "plus ou moins")
+      .replace(/\\Delta/g, "delta")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function setVoxBtState(id, state) {
+    const bt = document.getElementById(id + "_bt");
+    if (!bt) return;
+    bt.classList.toggle("playing", state === "playing");
+    if (state === "playing") {
+      bt.innerHTML =
+        '<span class="vox-eq"><span></span><span></span><span></span></span>Lecture…';
+    } else {
+      bt.innerHTML = '<i class="ti ti-volume"></i>Écouter';
+    }
+  }
+  function toggleSpeak(id) {
+    if (!voxSupported) {
+      alert("La lecture vocale n'est pas supportée par ce navigateur.");
+      return;
+    }
+    if (voxCurrentId === id) {
+      stopSpeak();
+      return;
+    }
+    stopSpeak();
+    const txtEl = document.getElementById(id + "_txt");
+    if (!txtEl) return;
+    const clone = txtEl.cloneNode(true);
+    clone.querySelectorAll("button").forEach((b) => b.remove());
+    const raw = clone.textContent || "";
+    const text = cleanForSpeech(raw);
+    if (!text) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "fr-FR";
+    u.rate = 0.98;
+    u.onend = () => {
+      setVoxBtState(id, "idle");
+      voxCurrentId = null;
+      voxUtterance = null;
+    };
+    u.onerror = () => {
+      setVoxBtState(id, "idle");
+      voxCurrentId = null;
+      voxUtterance = null;
+    };
+    voxCurrentId = id;
+    voxUtterance = u;
+    setVoxBtState(id, "playing");
+    window.speechSynthesis.speak(u);
+  }
+  function stopSpeak() {
+    if (voxCurrentId) setVoxBtState(voxCurrentId, "idle");
+    voxCurrentId = null;
+    voxUtterance = null;
+    if (voxSupported) window.speechSynthesis.cancel();
+  }
+  let msgVoxCounter = 0;
+  function addMsg(role, html) {
+    const a = document.getElementById("msgs"),
+      r = document.createElement("div");
+    r.className = "mr" + (role === "user" ? " ur" : "");
+    if (role === "ai") {
+      const voxId = "vox" + ++msgVoxCounter;
+      r.innerHTML = `<div class="mav ai"><i class="ti ti-robot"></i></div><div class="bbl ai"><div id="${voxId}_txt">${html}</div><div class="msg-actions"><button class="vox-bt" id="${voxId}_bt" onclick="toggleSpeak('${voxId}')"><i class="ti ti-volume"></i>Écouter</button></div></div>`;
+    } else {
+      r.innerHTML = `<div class="bbl u">${html}</div><div class="mav u"><i class="ti ti-user"></i></div>`;
+    }
+    a.appendChild(r);
+    a.scrollTop = a.scrollHeight;
+    return r;
+  }
+  let tr2 = null;
+  function showTyp() {
+    const a = document.getElementById("msgs");
+    tr2 = document.createElement("div");
+    tr2.className = "mr";
+    tr2.innerHTML =
+      '<div class="mav ai"><i class="ti ti-robot"></i></div><div class="bbl ai" style="display:flex;gap:4px;align-items:center;padding:12px"><span class="dd"></span><span class="dd"></span><span class="dd"></span></div>';
+    a.appendChild(tr2);
+    a.scrollTop = a.scrollHeight;
+  }
+  function hideTyp() {
+    if (tr2) {
+      tr2.remove();
+      tr2 = null;
+    }
+  }
+  function buildResp(d) {
+    let h = `<div>${rm(d.i)}</div>`;
+    d.s.forEach((s, i) => {
+      h += `<div class="sb2"><div class="sl">Étape ${i + 1}</div>${rm(s)}</div>`;
+    });
+    h += `<div class="eb"><i class="ti ti-star"></i>${d.b}</div>`;
+    return h;
+  }
+  function send() {
+    if (busy) return;
+    const inp = document.getElementById("mi"),
+      txt = inp.value.trim();
+    if (!txt && !attachments.length) return;
+    inp.value = "";
+    inp.style.height = "auto";
+    const atts = attachments.slice();
+    attachments = [];
+    renderAtt();
+    const userHtml =
+      buildAttHtml(atts) + (txt ? `<div>${txt}</div>` : "");
+    addMsg("user", userHtml || txt);
+    busy = true;
+    showTyp();
+    setTimeout(
+      () => {
+        hideTyp();
+        let d;
+        if (!txt && atts.length) {
+          d = {
+            i: "J'ai bien reçu ton document ! Voici ce que j'observe à première vue :",
+            s: [
+              "Je repère la structure de l'exercice et les données fournies.",
+              "Je vérifie quelles notions du cours s'appliquent ici.",
+            ],
+            b: "Dis-moi sur quelle partie tu veux qu'on se concentre, ou pose ta question directement.",
+          };
+        } else {
+          d = DB[txt] || DB.default;
+        }
+        let h = buildResp(d);
+        h += `<button class="rxb" data-q="${txt.replace(/"/g, "&quot;")}" onclick="reexplain(this)"><i class="ti ti-refresh"></i>Réexplique autrement</button>`;
+        addMsg("ai", h);
+        busy = false;
+      },
+      1200 + Math.random() * 400,
+    );
+  }
+  function reexplain(btn) {
+    if (busy) return;
+    const q = btn.getAttribute("data-q");
+    btn.remove();
+    busy = true;
+    showTyp();
+    setTimeout(
+      () => {
+        hideTyp();
+        const d = DB[q] || DB.default;
+        const alt = alts[Math.floor(Math.random() * alts.length)];
+        let h = `<div>${rm(alt)}</div>`;
+        d.s.forEach((s, i) => {
+          h += `<div class="sb2"><div class="sl">Angle ${i + 1}</div>${rm(s)}</div>`;
+        });
+        h += `<div class="eb"><i class="ti ti-bulb"></i>Laquelle de ces deux explications te parle le mieux ?</div>`;
+        addMsg("ai", h);
+        busy = false;
+      },
+      1100 + Math.random() * 300,
+    );
+  }
+  const lpTxt =
+    "Le discriminant $\\Delta = b^2 - 4ac$ révèle tout. Si $\\Delta > 0$, deux solutions réelles, et voici comment les calculer...";
+  let lpi = 0;
+  function lpAnim() {
+    const el = document.getElementById("lpm"),
+      dots = document.getElementById("lpd");
+    if (!el) return;
+    dots.style.display = "flex";
+    setTimeout(() => {
+      dots.style.display = "none";
+      function t() {
+        if (lpi < lpTxt.length) {
+          el.innerHTML = rm(lpTxt.slice(0, ++lpi));
+          setTimeout(t, 18 + Math.random() * 10);
+        } else {
+          setTimeout(() => {
+            lpi = 0;
+            el.textContent = "";
+            lpAnim();
+          }, 4500);
+        }
+      }
+      t();
+    }, 800);
+  }
+  setTimeout(lpAnim, 400);
+</script>

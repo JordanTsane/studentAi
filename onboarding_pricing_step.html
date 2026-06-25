@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>StudentAI — Choix du plan (onboarding)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0b1929;--s1:#0f2035;--s2:#162b44;--s3:#1d3757;--gold:#f5a623;--gold2:#fad07a;--teal:#3ecfc5;--w:#e8f2ff;--mu:#5a7a96;--r:12px}
+  html,body{width:100%;min-height:100%}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--w);font-size:14px;line-height:1.55;display:flex;align-items:center;justify-content:center;padding:40px 16px}
+  .wrap{width:100%;max-width:780px}
+  .dots{display:flex;gap:8px;justify-content:center;margin-bottom:28px}
+  .dot{height:4px;flex:1;max-width:60px;border-radius:3px;background:rgba(255,255,255,.1)}
+  .dot.on{background:var(--gold)}
+  .ttl{font-family:'Sora',sans-serif;font-weight:800;font-size:28px;text-align:center;margin-bottom:8px}
+  .sub{font-size:13.5px;color:var(--mu);text-align:center;margin-bottom:36px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--s1);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px 20px;display:flex;flex-direction:column;transition:transform .2s}
+  .card:hover{transform:translateY(-3px)}
+  .card.feat{border-color:rgba(245,166,35,.4);background:linear-gradient(160deg,rgba(245,166,35,.1),var(--s1) 55%);position:relative}
+  .tag{position:absolute;top:-11px;right:18px;background:var(--gold);color:var(--bg);font-size:10px;font-weight:700;padding:4px 12px;border-radius:50px;text-transform:uppercase;letter-spacing:.04em}
+  .name{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;margin-bottom:6px}
+  .price{font-family:'Sora',sans-serif;font-weight:800;font-size:28px;margin-bottom:2px}
+  .price span{font-size:13px;color:var(--mu);font-weight:400;font-family:'Inter',sans-serif}
+  .price.free{color:var(--teal)}
+  .period{font-size:11.5px;color:var(--mu);margin-bottom:20px}
+  .feats{flex:1;display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+  .feat{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.5;color:rgba(232,242,255,.85)}
+  .feat i{font-size:15px;color:var(--teal);margin-top:1.5px;flex-shrink:0}
+  .feat.off{color:var(--mu)}
+  .feat.off i{color:var(--mu)}
+  .btn{text-align:center;padding:11px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:opacity .15s}
+  .btn.primary{background:var(--gold);color:var(--bg)}
+  .btn.primary:hover{opacity:.9}
+  .btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--w)}
+  .btn.ghost:hover{background:rgba(255,255,255,.1)}
+  .pay{display:flex;gap:10px;justify-content:center;margin-top:28px}
+  .paychip{display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid rgba(255,255,255,.08);border-radius:50px;padding:7px 14px;font-size:11.5px;color:var(--mu)}
+  .paychip i{font-size:14px}
+  .skip{text-align:center;margin-top:22px;font-size:12.5px;color:var(--mu)}
+  .skip b{color:var(--teal);font-weight:500;cursor:pointer}
+  @media (max-width:680px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div>
+    <div class="ttl">Choisis ton rythme</div>
+    <div class="sub">Tu peux changer de plan à tout moment depuis tes paramètres.</div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="name">Découverte</div>
+        <div class="price free">Gratuit</div>
+        <div class="period">Pour toujours</div>
+        <div class="feats">
+          <div class="feat"><i class="ti ti-check"></i>5 questions / jour</div>
+          <div class="feat"><i class="ti ti-check"></i>Classement &amp; streak</div>
+          <div class="feat"><i class="ti ti-check"></i>Quiz limités</div>
+          <div class="feat off"><i class="ti ti-x"></i>Examens finaux</div>
+          <div class="feat off"><i class="ti ti-x"></i>Certificats</div>
+        </div>
+        <button class="btn ghost">Continuer gratuitement</button>
+      </div>
+
+      <div class="card feat">
+        <div class="tag">Populaire</div>
+        <div class="name">Étudiant</div>
+        <div class="price">1 500 <span>FCFA</span></div>
+        <div class="period">par mois</div>
+        <div class="feats">
+          <div class="feat"><i class="ti ti-check"></i>Questions illimitées</div>
+          <div class="feat"><i class="ti ti-check"></i>Mini-cours illimités</div>
+          <div class="feat"><i class="ti ti-check"></i>Quiz illimités</div>
+          <div class="feat off"><i class="ti ti-x"></i>Examens finaux</div>
+          <div class="feat off"><i class="ti ti-x"></i>Certificats</div>
+        </div>
+        <button class="btn primary">Choisir Étudiant</button>
+      </div>
+
+      <div class="card">
+        <div class="name">Excellence</div>
+        <div class="price">3 000 <span>FCFA</span></div>
+        <div class="period">par mois</div>
+        <div class="feats">
+          <div class="feat"><i class="ti ti-check"></i>Tout Étudiant, plus :</div>
+          <div class="feat"><i class="ti ti-check"></i>Examens finaux illimités</div>
+          <div class="feat"><i class="ti ti-check"></i>Certificats officiels</div>
+          <div class="feat"><i class="ti ti-check"></i>Badge Excellence</div>
+        </div>
+        <button class="btn ghost">Choisir Excellence</button>
+      </div>
+
+    </div>
+    <div class="pay">
+      <div class="paychip"><i class="ti ti-phone"></i>MTN MoMo</div>
+      <div class="paychip"><i class="ti ti-phone"></i>Orange Money</div>
+      <div class="paychip"><i class="ti ti-credit-card"></i>Carte bancaire</div>
+    </div>
+    <div class="skip">Pas sûr·e ? <b>Commence gratuitement</b>, tu pourras passer au payant quand tu veux.</div>
+  </div>
+</body>
+</html>
